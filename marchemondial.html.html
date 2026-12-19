@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Marché Mondial</title>
+<meta name="claude:search" content="Prototype de Marché Mondial, une place de marché B2B Chine-Afrique inspirée d’Alibaba. Barre de recherche, catégories, bannière orange, fournisseurs vérifiés, prix à paliers et prix livré estimé en FCFA. On peut demander un devis, chercher par photo, simuler les coûts, payer, suivre une commande et parrainer.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F4F5F7;--sf:#fff;--ink:#222;--mute:#6B7280;--line:#E3E5E9;--or:#FF6A00;--or2:#FF8A33;--on:#fff;--ok:#12805C;--navy:#14213D;--chip:#FFF1E6;--warn:#C0392B;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101319;--sf:#1B2029;--ink:#ECEEF2;--mute:#9CA3B0;--line:#2D3340;--chip:#3A2616;--ok:#4FC3A1;--warn:#FF8A7C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101319;--sf:#1B2029;--ink:#ECEEF2;--mute:#9CA3B0;--line:#2D3340;--chip:#3A2616;--ok:#4FC3A1;--warn:#FF8A7C;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;margin:0 0 .5rem;line-height:1.15}
+h2{font-size:1.35rem;font-weight:800}h3{font-size:1rem;font-weight:600}
+.w{max-width:1200px;margin:0 auto;padding:0 1rem}
+.top{background:var(--navy);color:#D5DAE6;font-size:.82rem;padding:.35rem 0}
+.top .w{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:space-between;align-items:center}
+.top select{width:auto;padding:.1rem .3rem;font-size:.82rem}
+.hd{background:var(--sf);border-bottom:1px solid var(--line);padding:.75rem 0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.hd .w{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.logo{font:800 1.45rem "Bricolage Grotesque",sans-serif;color:var(--or);cursor:pointer;border:0;background:none;padding:0}
+.sb{flex:1;min-width:240px;display:flex;border:2px solid var(--or);border-radius:999px;overflow:hidden;background:var(--sf)}
+.sb select{width:auto;border:0;border-right:1px solid var(--line);border-radius:0;max-width:150px}
+.sb input{border:0;border-radius:0;flex:1;min-width:0}
+.sb button{border:0;background:var(--or);color:#fff;font-weight:700;padding:0 1.1rem;cursor:pointer}
+.ic{display:flex;gap:.25rem}
+.ic button{border:0;background:none;color:var(--ink);font:500 .85rem "DM Sans",sans-serif;padding:.3rem .55rem;border-radius:8px;cursor:pointer;text-align:center}
+.ic button:hover{background:var(--chip)}
+nav{background:var(--sf);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:.25rem;overflow-x:auto}
+nav button{flex:none;border:0;background:none;color:var(--ink);font:500 .92rem "DM Sans",sans-serif;padding:.65rem .8rem;cursor:pointer;border-bottom:3px solid transparent}
+nav button[aria-current="true"]{border-color:var(--or);color:var(--or);font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+main{padding:1rem 0 3rem}section[hidden]{display:none}
+.top3{display:grid;grid-template-columns:230px 1fr 250px;gap:.75rem}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.side{padding:.4rem;display:flex;flex-direction:column}
+.side button{border:0;background:none;text-align:left;padding:.55rem .6rem;border-radius:8px;font:500 .92rem "DM Sans",sans-serif;color:var(--ink);cursor:pointer}
+.side button:hover,.side button.on{background:var(--chip);color:var(--or)}
+.side{max-height:300px;overflow-y:auto}@media(max-width:900px){.side{max-height:none}}
+.hero{border-radius:12px;padding:2rem 1.5rem;color:#fff;background:linear-gradient(120deg,#FF6A00,#FF9A3D 60%,#FFB46B);display:flex;flex-direction:column;justify-content:center;gap:.75rem;min-height:260px}
+.hero h1{font:800 clamp(1.6rem,3.6vw,2.4rem)/1.1 "Bricolage Grotesque",sans-serif;margin:0;max-width:18ch}
+.hero p{margin:0;max-width:44ch}
+.btn{border:0;border-radius:999px;padding:.6rem 1.1rem;font:700 .92rem "DM Sans",sans-serif;cursor:pointer;background:var(--or);color:#fff}
+.btn.w2{background:#fff;color:var(--or)}.btn.alt{background:var(--chip);color:var(--or)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin:.75rem 0 1.25rem}
+.trust div{display:flex;gap:.6rem;align-items:flex-start;font-size:.88rem}.trust b{display:block}
+.trust span{font-size:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.75rem}
+.p{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.p .pic{height:140px;display:grid;place-items:center;font-size:3.4rem}
+.p .bd{padding:.75rem;display:flex;flex-direction:column;gap:.25rem;flex:1}
+.pr{font:800 1.15rem "Bricolage Grotesque",sans-serif}
+.mute{color:var(--mute);font-size:.85rem}.warn{color:var(--warn)}
+.dd{background:var(--chip);border-radius:8px;padding:.35rem .5rem;font-size:.82rem}
+.bdg{display:inline-block;background:#E5F5EE;color:#0B6B4C;border-radius:4px;padding:0 .35rem;font-size:.75rem;font-weight:700}
+.chip{display:inline-block;background:var(--chip);color:var(--or);border-radius:99px;padding:.1rem .6rem;font-size:.8rem;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+label{display:block;font-size:.85rem;font-weight:500;margin:.6rem 0 .2rem}
+input,select,textarea{width:100%;padding:.55rem;border:1px solid var(--line);border-radius:8px;background:var(--sf);color:var(--ink);font:inherit}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+table{width:100%;border-collapse:collapse}td,th{padding:.5rem .4rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:800;border-bottom:0;font-size:1.05rem}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:.6rem;padding:.3rem 0;color:var(--mute)}
+.tl li::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid var(--line);margin-top:.3rem;flex:none}
+.tl li.done{color:var(--ink)}.tl li.done::before{background:var(--ok);border-color:var(--ok)}
+.tl li.cur{font-weight:700;color:var(--ink)}.tl li.cur::before{background:var(--or);border-color:var(--or)}
+.chat{display:flex;flex-direction:column;gap:.5rem;max-height:340px;overflow:auto;margin-bottom:.6rem}
+.b{max-width:85%;padding:.5rem .75rem;border-radius:12px;background:var(--chip)}.b.me{align-self:flex-end;background:var(--or);color:#fff}
+.b small{display:block;opacity:.8;margin-top:.2rem}
+.bar{height:10px;background:var(--chip);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.note{border-left:4px solid var(--or);padding:.4rem .75rem;background:var(--chip);border-radius:0 8px 8px 0;font-size:.9rem;margin:.75rem 0}
+.rfq{margin-top:1.5rem;background:var(--navy);color:#fff;border-radius:12px;padding:1.25rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.rfq p{margin:0;color:#C9D1E6}
+@media(max-width:900px){.top3{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto}.side button{flex:none;white-space:nowrap}.hero{min-height:200px}}
+:root{--or:#0B7A55;--or2:#2FA676;--gold:#F5B301;--navy:#0A2E27;--chip:#E3F3EC;--or-text:#0B7A55}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--chip:#163A2F;--navy:#06201B;--or-text:#7FE0B8}}
+:root[data-theme="dark"]{--chip:#163A2F;--navy:#06201B;--or-text:#7FE0B8}
+.logo,.chip,.btn.alt,.side button:hover,.side button.on,nav button[aria-current="true"]{color:var(--or-text)}
+nav button[aria-current="true"]{border-color:var(--or)}
+.hero{background:linear-gradient(120deg,#0A4D3A,#0B7A55 55%,#2FA676)}
+.hero .btn.w2{background:var(--gold);color:#241A00}
+.note{border-left-color:var(--gold)}
+.tl li.cur::before{background:var(--gold);border-color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>Livraison vers : <select id="dest" aria-label="Pays de livraison"></select></span><span class="row"><span id="rate"></span><button id="lg" data-notr class="btn alt" style="padding:.1rem .8rem">English</button></span></div></div>
+<header class="hd"><div class="w">
+<button class="logo" onclick="show('home')">Marché Mondial</button>
+<form class="sb" id="sf"><select id="sc" aria-label="Catégorie"></select><input id="q" placeholder="Que cherchez-vous en Chine ?" aria-label="Rechercher"><button type="button" id="cam" title="Recherche par photo" aria-label="Rechercher par photo">📷</button><button type="submit">Rechercher</button></form>
+<div class="ic"><button onclick="show('msg')">💬<br>Messages</button><button onclick="show('track')">📦<br>Commandes</button><button onclick="show('cart')" id="cb">🛒<br>Panier</button></div>
+</div></header>
+<nav><div class="w" id="nav"></div></nav>
+<main class="w">
+
+<section data-v="home">
+<div class="top3"><aside class="card side" id="side" aria-label="Catégories"></aside>
+<div class="hero"><h1>Les usines chinoises, livrées chez vous.</h1><p>Fournisseurs vérifiés, paiement protégé, contrôle qualité photo et vidéo, livraison porte à porte jusqu’à votre ville.</p>
+<div class="row" style="gap:.4rem"><span class="chip" style="background:rgba(255,255,255,.2);color:#fff">📍 Livraison prioritaire : Tchad et Afrique centrale</span></div><div class="row"><button class="btn w2" onclick="show('rfq')">Demander 3 offres</button><button class="btn" style="background:rgba(255,255,255,.25)" onclick="show('sim')">Calculer mon coût livré</button></div></div>
+<div class="card"><h3>Bienvenue</h3><p class="mute">Achetez depuis 20 000 FCFA, payez en Mobile Money ou WeChat Pay.</p>
+<div class="row" style="flex-direction:column;align-items:stretch"><button class="btn" onclick="show('photo')">📷 Trouver par photo</button><button class="btn alt" onclick="show('rfq')">Demande de devis</button><button class="btn alt" onclick="show('ref')">Parrainer des amis</button></div></div></div>
+<div class="trust card" style="margin-top:.75rem">
+<div><span>✅</span><p style="margin:0"><b>Fournisseurs vérifiés</b><span class="mute" style="font-size:.85rem">Documents contrôlés avant publication</span></p></div>
+<div><span>🔒</span><p style="margin:0"><b>Paiement protégé</b><span class="mute" style="font-size:.85rem">Aucun achat sans paiement confirmé</span></p></div>
+<div><span>🎥</span><p style="margin:0"><b>Contrôle qualité</b><span class="mute" style="font-size:.85rem">Photos et vidéos avant expédition</span></p></div>
+<div><span>🚚</span><p style="margin:0"><b>Porte à porte</b><span class="mute" style="font-size:.85rem">Du fournisseur à votre adresse (DDP)</span></p></div></div>
+<h2>À la une</h2><p class="mute">Présentations de produits phares : prix usine, prix livré chez vous et marge estimée.</p><div class="grid" id="feat" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin-bottom:1.25rem"></div><h2 id="pt">Produits phares</h2><div id="reg-n"></div><div class="grid" id="prods"></div>
+<div class="rfq"><div><h2 style="margin:0">Vous ne trouvez pas votre produit ?</h2><p>Décrivez-le : notre équipe contacte les usines et vous envoie 2 à 3 offres comparées.</p></div><button class="btn w2" onclick="show('rfq')">Demander un devis</button></div>
+</section>
+
+<section data-v="rfq" hidden><h2>Demande de devis</h2><div class="card"><div class="two">
+<div><label for="r-n">Produit recherché</label><input id="r-n" placeholder="Ex. : tissu bazin riche, 5 m"></div>
+<div><label for="r-q">Quantité</label><input id="r-q" type="number" min="1" value="100"></div></div>
+<label for="r-d">Détails (matière, couleur, budget)</label><textarea id="r-d" rows="3"></textarea>
+<div style="margin-top:.75rem"><button class="btn" id="r-s">Envoyer la demande</button></div><div id="r-o"></div></div></section>
+
+<section data-v="sim" hidden><h2>Simulateur de devis</h2>
+<p class="mute">Du prix usine (EXW) à la livraison porte à porte (DDP). Facturation réelle en yuan (RMB).</p><p class="mute" id="s-in"></p>
+<div class="card"><div class="two">
+<div><label for="s-p">Prix unitaire (¥)</label><input id="s-p" type="number" min="0" value="48"></div>
+<div><label for="s-q">Quantité</label><input id="s-q" type="number" min="1" value="100"></div>
+<div><label for="s-w">Poids total (kg)</label><input id="s-w" type="number" min="0" value="60"></div>
+<div><label for="s-v">Volume total (m³)</label><input id="s-v" type="number" min="0" step=".1" value="1.2"></div>
+<div><label for="s-c">Pays de destination</label><select id="s-c"></select></div>
+<div><label for="s-m">Transport</label><select id="s-m"><option value="sea">Maritime</option><option value="air">Aérien</option></select></div>
+<div><label for="s-i">Incoterm</label><select id="s-i"><option>EXW</option><option>FOB</option><option>CFR</option><option>CIF</option><option>DAP</option><option selected>DDP</option></select></div></div></div>
+<div class="card" style="margin-top:.75rem"><table id="s-t"></table><p class="mute" id="s-n"></p></div></section>
+
+<section data-v="photo" hidden><h2>Trouver par photo</h2>
+<p class="mute">Envoyez la photo d’un produit : nous proposons 5 fournisseurs avec un devis approximatif.</p>
+<div class="card"><input type="file" id="ph" accept="image/*" aria-label="Photo du produit"><div id="phr"></div></div></section>
+
+<section data-v="msg" hidden><h2>Messagerie traduite</h2>
+<p class="mute">Écrivez en français : le fournisseur lit en chinois, et inversement.</p>
+<div class="card"><div class="mute" id="who" style="margin-bottom:.5rem">Fournisseur : Foshan Xinda Textile</div>
+<div class="chat" id="chat" aria-live="polite"></div><p class="mute" style="margin:0 0 .6rem">Démonstration : ouvrez l’onglet « 供应商 (中文) » pour répondre en tant que fournisseur.</p>
+<div class="row"><div style="flex:1;min-width:180px"><input id="mi" placeholder="Votre message en français" aria-label="Message"></div><button class="btn" id="ms">Envoyer</button></div></div></section>
+
+<section data-v="trip" hidden><h2>Voyage d’affaires en Chine</h2>
+<p class="mute">Invitation, hébergement, transfert, accompagnateur : tout est réservé au même endroit.</p>
+<div class="card"><div class="two"><label>Ville de destination<select id="t-c"><option>Guangzhou</option><option>Yiwu</option><option>Shenzhen</option><option>Foshan</option><option>Shanghai</option></select></label><label>Date d’arrivée<input id="t-d" type="date"></label><label>Durée du séjour (nuits)<input id="t-n" type="number" min="1" value="7"></label><label>Hébergement<select id="t-h"><option value="hotel">Hôtel partenaire</option><option value="apt">Appartement meublé (long séjour)</option><option value="">Aucun</option></select></label></div>
+<div style="margin:.75rem 0"><label style="display:flex;gap:.5rem;align-items:center"><input id="t-i" type="checkbox" checked style="width:auto">Lettre d’invitation officielle et réservation d’hôtel pour le visa</label><label style="display:flex;gap:.5rem;align-items:center"><input id="t-t" type="checkbox" checked style="width:auto">Transfert aéroport aller-retour</label><label style="display:flex;gap:.5rem;align-items:center"><input id="t-a" type="checkbox" style="width:auto">Accompagnateur parlant français ou anglais</label><label style="display:flex;gap:.5rem;align-items:center"><input id="t-e" type="checkbox" style="width:auto">Location d’écouteurs traducteurs</label></div>
+<div id="t-tot"></div><div class="note">Le visa est délivré uniquement par le consulat de Chine. Marché Mondial prépare le dossier et les justificatifs. Tarifs d’exemple, à remplacer.</div>
+<button class="btn" id="t-b">Envoyer la demande</button><div id="t-o"></div></div></section>
+
+<section data-v="guide" hidden><h2>Guide pratique de la Chine</h2>
+<p class="mute">L’essentiel pour un premier voyage d’affaires. Vérifiez les règles officielles avant le départ : elles évoluent.</p>
+<div style="margin-bottom:.75rem"><input id="g-q" placeholder="Chercher : WeChat, taxi, Yiwu, interdits…" aria-label="Chercher dans le guide"></div>
+<div id="g-l" style="display:grid;gap:.6rem">
+<details class="card" open><summary style="cursor:pointer;font-weight:700">Où acheter quoi : villes et spécialités</summary><p><b>Guangzhou</b> : vêtements, chaussures, sacs, cosmétiques, foire de Canton. <b>Yiwu</b> : très grand marché de petits articles de consommation, idéal pour les petites quantités. <b>Shenzhen</b> : électronique et téléphonie (quartier Huaqiangbei). <b>Foshan</b> : meubles, céramique, textile. <b>Dongguan</b> : chaussures, électronique, usines. <b>Ningbo</b> : grand port d’expédition. <b>Shanghai</b> : machines, finance, rendez-vous d’affaires.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Transports : métro, train et taxi</summary><p>Le métro est rapide et peu cher dans les grandes villes. Pour aller d’une ville à l’autre, le train à grande vitesse est le plus pratique : on réserve avec le passeport, en gare ou sur l’application officielle 12306. Pour les taxis, DiDi est l’application la plus utilisée et fonctionne en anglais. Gardez l’adresse en chinois sur votre téléphone pour la montrer au chauffeur.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Payer en Chine : WeChat Pay et Alipay</summary><p>Presque tout se paie avec WeChat Pay ou Alipay, même dans les marchés. Les visiteurs étrangers peuvent y associer une carte bancaire internationale : faites-le avant le départ, car la vérification peut prendre du temps. Gardez aussi un peu d’espèces (yuans) et votre passeport.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Téléphone et Internet sur place</summary><p>Plusieurs services habituels (certains réseaux sociaux, moteurs de recherche, messageries) sont limités en Chine. Préparez-vous avant le départ : installez WeChat, qui sert aussi de messagerie avec les fournisseurs, et choisissez une eSIM ou une carte SIM d’itinérance auprès de votre opérateur. Les règles sur les outils de contournement sont strictes : renseignez-vous sur la réglementation en vigueur avant d’en utiliser.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Restaurants et menus</summary><p>Beaucoup de menus ont des photos : montrez du doigt. Les applications de traduction par caméra aident pour lire les menus. Précisez « sans piment » si besoin (不要辣). Pour les repas d’affaires, le fournisseur invite souvent : à vous de rendre l’invitation au repas suivant.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Négocier et se comporter avec un fournisseur</summary><p>Soyez ponctuel et préparez des cartes de visite : on les tend avec les deux mains. Demandez le prix pour plusieurs quantités, comparez au moins deux usines et obtenez tout par écrit sur WeChat. Négociez avec calme : la patience et le respect paient plus que la pression. Un prix très inférieur au marché doit vous alerter.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Interdits et règles à connaître</summary><p>Gardez toujours votre passeport sur vous. Votre hôtel enregistre votre séjour auprès de la police dans les 24 heures ; si vous logez chez un particulier, il faut le faire vous-même. Les drogues sont sévèrement punies. Certains médicaments exigent une ordonnance : emportez-la. Ne photographiez pas les sites militaires ou officiels. Avant d’acheter pour revendre, vérifiez aussi ce que votre pays interdit à l’importation.</p></details>
+<details class="card"><summary style="cursor:pointer;font-weight:700">Numéros utiles</summary><p>Police : <b>110</b>. Pompiers : <b>119</b>. Ambulance : <b>120</b>. Gardez aussi les coordonnées de votre accompagnateur Marché Mondial, de votre hôtel (adresse en chinois) et de l’ambassade de votre pays.</p></details>
+</div></section>
+
+<section data-v="sup" hidden lang="zh" data-notr style="font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif"><h2>供应商后台</h2><p class="mute">供应商专区：发布产品、回复询价、确认订单（演示版）。</p><div id="sup-chat"></div><div id="sup"></div></section>
+
+<section data-v="rel" hidden><h2>Transitaire et relais pays</h2><p class="mute">Mettez à jour l’expédition, le dédouanement et la remise au client. Une commande arrive ici une fois son colisage terminé.</p><div id="rel"></div></section>
+
+<section data-v="med" hidden><h2>Tourisme médical en Chine</h2>
+<p class="mute">Les meilleurs hôpitaux et cliniques de Chine, leurs spécialités, et un accompagnement complet de la demande jusqu’au retour.</p>
+<div class="note"><b>Important :</b> Marché Mondial n’est pas un prestataire de soins et ne donne ni diagnostic ni avis médical. Les classements mesurent la réputation et ne garantissent aucun résultat. Parlez-en à votre médecin avant tout projet de soins à l’étranger.</div>
+<div style="margin:.75rem 0;max-width:320px"><select id="m-s" aria-label="Spécialité"></select></div>
+<div class="grid" id="m-h" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))"></div>
+<h2 style="margin-top:1.5rem">Les spécialités médicales</h2>
+<div class="card"><p style="margin-top:0">Le classement annuel de l’institut de gestion hospitalière de l’université Fudan (Shanghai) évalue une quarantaine de spécialités cliniques et désigne les 10 meilleurs hôpitaux de chacune : oncologie, pédiatrie, médecine générale, rhumatologie, gynécologie-obstétrique, radiologie, chirurgie générale, et bien d’autres. Il change chaque année : vérifiez toujours l’édition la plus récente.</p><p class="mute" style="margin-bottom:0">La médecine traditionnelle chinoise est aussi proposée dans de nombreux établissements : à confirmer au cas par cas.</p></div>
+<h2 style="margin-top:1.5rem">Comment ça marche</h2>
+<div class="card"><ol style="margin:0;padding-left:1.2rem;line-height:1.7"><li>Vous envoyez votre demande ; le dossier médical est demandé ensuite par un canal sécurisé.</li><li>L’hôpital donne son avis et un devis personnalisé (soins et séjour).</li><li>Vous validez et payez selon les modalités du devis.</li><li>Invitation et préparation du dossier de visa. Le visa est délivré uniquement par le consulat de Chine.</li><li>Accueil à l’aéroport et logement près de l’hôpital.</li><li>Interprète médical français ou anglais pendant le séjour.</li><li>Soins à l’hôpital.</li><li>Suivi : comptes rendus traduits et conseils pour le retour.</li></ol></div>
+<h2 id="m-f" style="margin-top:1.5rem">Faire une demande</h2>
+<div class="card"><div class="two"><label>Spécialité souhaitée<select id="m-sp"></select></label><label>Ville préférée<select id="m-v"><option>Peu importe</option><option>Pékin</option><option>Shanghai</option><option>Guangzhou</option><option>Chengdu</option><option>Wuhan</option></select></label><label>Nombre d’accompagnants<input id="m-a" type="number" min="0" max="5" value="1"></label></div>
+<label>Votre besoin en quelques mots (évitez les détails médicaux)<textarea id="m-d" rows="3"></textarea></label><div class="mute" id="m-pk" style="margin-top:.4rem"></div>
+<label style="display:flex;gap:.5rem;align-items:flex-start"><input id="m-k" type="checkbox" style="width:auto;margin-top:.3rem">J’accepte que Marché Mondial traite ces informations pour préparer ma demande. Mes données de santé ne seront demandées que par un canal sécurisé.</label>
+<div style="margin-top:.6rem"><button class="btn" id="m-b">Envoyer la demande</button></div><div id="m-o"></div></div></section>
+
+<section data-v="learn" hidden><h2>Conseils d’import</h2><p class="mute">Des conseils simples pour importer de Chine sans se tromper.</p><div id="ln" style="display:grid;gap:.6rem"></div></section>
+
+<section data-v="cg" hidden><h2>Compagnon Chine</h2><p class="mute">Vos outils sur place : phrases pour le marché, convertisseur et adresses à montrer au chauffeur. Touchez une phrase pour l’afficher en grand.</p>
+<div class="card" id="cg-big" style="text-align:center;margin-bottom:.75rem;min-height:120px;display:grid;place-items:center"><span class="mute">Choisissez une phrase ou une destination ci-dessous.</span></div>
+<div class="two" style="align-items:start"><div class="card"><h3>Phrases pour le marché</h3><div id="cg-ph" style="display:grid;gap:.4rem"></div></div>
+<div><div class="card" style="margin-bottom:.75rem"><h3>Convertisseur</h3><div class="two"><label>Yuan (¥)<input id="cv-y" type="number" min="0" placeholder="0"></label><label>FCFA<input id="cv-f" type="number" min="0" placeholder="0"></label></div><p class="mute" id="cv-n" style="margin:.5rem 0 0"></p></div>
+<div class="card"><h3>Montrer au chauffeur</h3><label>Destination<select id="cg-d"></select></label><label>Ou collez une adresse en chinois (hôtel, usine)<input id="cg-a" placeholder="例：广州市…"></label><div style="margin-top:.6rem"><button class="btn" id="cg-s">Afficher en grand</button></div></div></div></div>
+<div class="note">Les phrases et les noms de lieux en chinois sont à faire relire par un locuteur natif avant le lancement. Fonctions prévues dans l’application : traduction par appareil photo des étiquettes et fiches produit, interprète vocal, navigation bilingue.</div></section>
+
+<section data-v="cart" hidden><h2>Panier et paiement</h2><div id="cartbox"></div></section>
+<section data-v="track" hidden><h2>Suivi des commandes</h2><div id="orders"></div></section>
+<section data-v="ref" hidden><h2>Parrainage</h2><div id="refbox"></div></section>
+<section data-v="admin" hidden><h2>Espace pro</h2><p class="mute">Démonstration des espaces fournisseur et administrateur. Chaque changement s’applique tout de suite au catalogue et aux devis.</p><div id="adm"></div></section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),F=n=>Math.round(n).toLocaleString('fr-FR');
+const INL={'Tchad':.08,'République centrafricaine':.08};let RATE=82.4;const FR={sea:550,air:38};const TR={hotel:280,apt:150,inv:300,trf:400,acc:600,ear:40};const REG={'Médical & Santé':'autorisation sanitaire et enregistrement du dispositif','Compléments alimentaires':'autorisation sanitaire du pays de destination','Sûreté & sécurité':'licence ou homologation selon le matériel','Véhicules & Transport':'homologation et règles d’importation de véhicules','Pièces & Accessoires pour véhicules':'conformité et homologation selon la pièce','Agriculture, Aliments & Boissons':'contrôle sanitaire et phytosanitaire','Énergies renouvelables':'normes et homologation électrique','Équipements & Fournitures Électriques':'normes et homologation électrique'};const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'); // EXEMPLE À REMPLACER : taux CNY→FCFA relevé à 00 h 01, Guangzhou
+$('#rate').textContent='1 ¥ = 82,4 FCFA · relevé 00 h 01 Guangzhou · prix indicatif';
+const PRODS=[
+{id:1,n:'Tissu bazin riche, 10 yards',c:'Tissus et pagnes',p:180,moq:20,w:3,v:.012,e:'🧵',col:'#C9D7F2',s:'Foshan Xinda Textile',y:7},
+{id:2,n:'Pagne wax 6 yards',c:'Tissus et pagnes',p:42,moq:100,w:.9,v:.002,e:'🎨',col:'#F7DDA3',s:'Foshan Xinda Textile',y:7},
+{id:3,n:'Smartphone Android 6,5"',c:'Téléphonie',p:520,moq:10,w:.45,v:.0015,e:'📱',col:'#CFE8DF',s:'Shenzhen Brightlink',y:5},
+{id:4,n:'Écouteurs Bluetooth sans fil',c:'Technologie',p:28,moq:50,w:.12,v:.0004,e:'🎧',col:'#E3D4F0',s:'Shenzhen Brightlink',y:5},
+{id:5,n:'Chaussures de sport homme',c:'Chaussures et sacs',p:65,moq:30,w:.8,v:.008,e:'👟',col:'#F5CFC9',s:'Guangzhou Tianhe Footwear',y:9},
+{id:6,n:'Sac à main femme cuir PU',c:'Chaussures et sacs',p:48,moq:40,w:.6,v:.006,e:'👜',col:'#F7DDA3',s:'Guangzhou Tianhe Footwear',y:9},
+{id:7,n:'Kit solaire 300 W complet',c:'Machines et équipements',p:1450,moq:2,w:28,v:.15,e:'☀️',col:'#FBE7A8',s:'Ningbo Sunrise Energy',y:4},
+{id:8,n:'Moulin à grains industriel',c:'Machines et équipements',p:2400,moq:1,w:90,v:.4,e:'⚙️',col:'#CFD6E4',s:'Zhengzhou Agri Machinery',y:11},
+{id:9,n:'Crème cosmétique 250 ml',c:'Cosmétiques',p:12,moq:100,w:.3,v:.0005,e:'🧴',col:'#F5CFC9',s:'Guangzhou Beauty Lab',y:6},
+{id:10,n:'Habits enfants, lot de 20',c:'Habits enfants',p:22,moq:60,w:.25,v:.003,e:'👕',col:'#CFE8DF',s:'Yiwu Kidswear',y:3}];
+const TAX={'Tchad':.35,'Cameroun':.35,'République centrafricaine':.35,'Congo':.35,'Gabon':.35,'Guinée équatoriale':.35,'Sénégal':.30,'Mali':.30,'Togo':.28,'Bénin':.30,'Burkina Faso':.30,'Niger':.30,'Côte d’Ivoire':.32,'Ghana':.25}; // EXEMPLES À REMPLACER
+const ST=['Commande confirmée','Marchandise en préparation','Contrôle qualité effectué','Marchandise collectée','Reçue en entrepôt','Colisage terminé','En attente d’expédition','Expédiée','En transit international','Arrivée au pays de destination','En cours de dédouanement','En livraison','Livrée au client','Commande clôturée'];
+const state={cart:[],orders:[],ref:{sent:0,joined:0,prem:0},country:'Tchad',mode:'sea',cat:'Toutes les catégories'};
+const V=[['home','Accueil'],['rfq','Demande de devis'],['sim','Simulateur'],['photo','Trouver par photo'],['trip','Voyage en Chine'],['guide','Guide Chine'],['learn','Conseils d’import'],['cg','Compagnon Chine'],['sup','供应商 (中文)'],['rel','Transitaire'],['med','Tourisme médical'],['msg','Messagerie'],['track','Suivi'],['ref','Parrainage'],['admin','Espace pro']];
+function show(v){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.dataset.v!==v);
+document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+if(v==='cart')drawCart();if(v==='track')drawOrders();if(v==='ref')drawRef();if(v==='admin')drawAdmin();if(v==='sup'){drawSup();drawSupChat();}if(v==='rel')drawRel();if(v==='med')drawMed();if(v==='msg')drawChat();scrollTo(0,0);}
+$('#nav').innerHTML=V.map(([k,l])=>'<button data-v="'+k+'">'+l+'</button>').join('');
+$('#nav').onclick=e=>{if(e.target.dataset.v)show(e.target.dataset.v)};
+const CEM=['Tchad','Cameroun','République centrafricaine','Congo','Gabon','Guinée équatoriale'],OP=c=>'<option>'+c+'</option>',CO='<optgroup label="Afrique centrale">'+CEM.map(OP).join('')+'</optgroup><optgroup label="Autres pays">'+Object.keys(TAX).filter(c=>!CEM.includes(c)).map(OP).join('')+'</optgroup>';$('#dest').innerHTML=CO;$('#s-c').innerHTML=CO;
+$('#dest').onchange=e=>{state.country=e.target.value;$('#s-c').value=e.target.value;drawProds();drawSim();};
+
+function calc(o){const goods=o.price*o.qty,loc=goods*.03,exp=150,fob=goods+loc+exp;
+const fr=o.mode==='sea'?Math.max(o.vol*FR.sea,300):Math.max(o.w*FR.air,400);
+const cfr=fob+fr,ins=cfr*.005,cif=cfr+ins,tx=TAX[o.country]||.3,duty=cif*tx,tr=Math.max(cif*.02,300),com=goods*.05;
+const L=[['Prix usine (EXW)',goods,'EXW'],['Transport local en Chine + export',loc+exp,'FOB'],['Fret '+(o.mode==='sea'?'maritime':'aérien'),fr,'CFR'],['Assurance',ins,'CIF'],['Transit et dédouanement',tr,'DAP'],['Livraison finale',400,'DAP'],...(INL[o.country]?[['Acheminement par route depuis le port de transit',cif*INL[o.country],'DAP']]:[]),['Droits et taxes ('+Math.round(tx*100)+' %)',duty,'DDP'],['Commission Marché Mondial (5 %)',com,'EXW']];
+const O=['EXW','FOB','CFR','CIF','DAP','DDP'],k=O.indexOf(o.inco),lines=L.filter(l=>O.indexOf(l[2])<=k);
+return{lines,total:lines.reduce((a,l)=>a+l[1],0)};}
+function drawSim(){const o={price:+$('#s-p').value||0,qty:+$('#s-q').value||0,w:+$('#s-w').value||0,vol:+$('#s-v').value||0,country:$('#s-c').value,mode:$('#s-m').value,inco:$('#s-i').value},r=calc(o);
+$('#s-t').innerHTML='<tr><th>Poste</th><th class="n">Facturé (¥)</th><th class="n">Indicatif (FCFA)</th></tr>'+r.lines.map(l=>'<tr><td>'+l[0]+'</td><td class="n">'+F(l[1])+' ¥</td><td class="n">≈ '+F(l[1]*RATE)+'</td></tr>').join('')+'<tr class="tot"><td>Total '+o.inco+'</td><td class="n">'+F(r.total)+' ¥</td><td class="n">≈ '+F(r.total*RATE)+' FCFA</td></tr>';
+$('#s-n').textContent='Estimation valable 7 jours. Montants en FCFA indicatifs ; facture en yuan au taux de 00 h 01 (Guangzhou). Barèmes : exemples à remplacer au back-office.';}
+['s-p','s-q','s-w','s-v','s-c','s-m','s-i'].forEach(i=>$('#'+i).oninput=drawSim);drawSim();
+
+const cats=['Toutes les catégories',...new Set(PRODS.map(p=>p.c))];
+$('#sc').innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');
+function drawProds(){const q=$('#q').value.toLowerCase(),c=state.cat;
+$('#side').innerHTML=cats.map(k=>'<button class="'+(k===c?'on':'')+'" data-c="'+k+'">'+k+(k!==cats[0]?' <span class="mute">'+PRODS.filter(p=>p.c===k).length+'</span>':'')+(REG[k]?' <span aria-label="Autorisation à vérifier">⚠️</span>':'')+'</button>').join('');
+$('#sc').value=c;$('#reg-n').innerHTML=REG[c]?'<div class="note"><b>Catégorie réglementée :</b> autorisation à vérifier ('+REG[c]+'). Vérifiez les règles d’importation de votre pays avant de commander ; notre équipe peut vous aider.</div>':'';$('#pt').textContent=(q||c!==cats[0])?'Résultats':'Produits phares';
+const L=PRODS.filter(p=>(p.n+p.c+p.s).toLowerCase().includes(q)&&(c===cats[0]||p.c===c));
+$('#prods').innerHTML=L.map(p=>{const d=calc({price:p.p,qty:p.moq,w:p.w*p.moq,vol:p.v*p.moq,country:state.country,mode:'sea',inco:'DDP'}).total/p.moq;
+return '<div class="card p"><div class="pic" style="background:'+p.col+'" aria-hidden="true">'+p.e+'</div><div class="bd"><h3>'+p.n+'</h3>'+
+'<div class="pr">'+F(p.p)+' ¥ <span class="mute" style="font-weight:400">≈ '+F(p.p*RATE)+' FCFA</span></div>'+
+'<div class="mute">'+F(p.p*.92)+' ¥ dès '+p.moq*5+' unités · Min. '+p.moq+' unités</div>'+
+(p.svc?'<div class="dd">Service : prix à partir de, devis sur demande</div>':'<div class="dd">Livré à '+state.country+' : ≈ <b>'+F(d*RATE)+' FCFA</b> / unité (indicatif)</div>')+
+'<div class="mute">'+p.s+' <span class="bdg">Vérifié · '+p.y+' ans</span></div>'+(REG[p.c]?'<div class="mute warn">Autorisation à vérifier : '+REG[p.c]+'</div>':'')+
+'<div class="row" style="margin-top:auto;padding-top:.5rem"><button class="btn" data-add="'+p.id+'">Ajouter</button><button class="btn alt" data-ct="'+p.s+'">Contacter</button><button class="btn alt" data-sim="'+p.id+'">Simuler</button></div></div></div>';}).join('')||'<div class="card"><p>Aucun produit en ligne pour l’instant ici. Dites-nous ce que vous cherchez : notre équipe contacte les usines et vous envoie 2 à 3 offres.</p><button class="btn" onclick="show(\'rfq\')">Demander un devis</button></div>';
+$('#cb').innerHTML='🛒<br>Panier'+(state.cart.length?' ('+state.cart.length+')':'');drawFeat();}
+$('#side').onclick=e=>{if(e.target.dataset.c){state.cat=e.target.dataset.c;drawProds();}};
+$('#sc').onchange=e=>{state.cat=e.target.value;drawProds();};
+$('#sf').onsubmit=e=>{e.preventDefault();drawProds();show('home');};$('#q').oninput=drawProds;$('#cam').onclick=()=>show('photo');
+$('#prods').onclick=e=>{const a=e.target.dataset.add,s=e.target.dataset.sim,c=e.target.dataset.ct;
+if(a){const p=PRODS.find(x=>x.id==a),l=state.cart.find(x=>x.id==p.id);if(l)l.qty+=p.moq;else state.cart.push({...p,qty:p.moq});drawProds();}
+if(c){state.cur=c;show('msg');}
+if(s){const p=PRODS.find(x=>x.id==s);$('#s-p').value=p.p;$('#s-q').value=p.moq;$('#s-w').value=+(p.w*p.moq).toFixed(1);$('#s-v').value=+(p.v*p.moq).toFixed(2);drawSim();show('sim');}};
+
+$('#r-s').onclick=()=>{const n=$('#r-n').value.trim();$('#r-o').innerHTML=n?'<div class="note">Demande RFQ-'+(2000+Math.floor(Math.random()*900))+' envoyée pour « '+n+' », '+$('#r-q').value+' unités. Vous recevrez 2 à 3 offres comparées sous 48 h par WhatsApp et e-mail.</div>':'<div class="note warn">Indiquez le produit recherché pour envoyer la demande.</div>';};
+
+function cartCalc(){const g=state.cart.reduce((a,l)=>({price:a.price+l.p*l.qty,w:a.w+l.w*l.qty,v:a.v+l.v*l.qty}),{price:0,w:0,v:0});return calc({price:g.price,qty:1,w:g.w,vol:g.v,country:state.country,mode:state.mode,inco:'DDP'});}
+function drawCart(){const b=$('#cartbox');
+if(!state.cart.length){b.innerHTML='<div class="card"><p>Votre panier est vide.</p><button class="btn" onclick="show(\'home\')">Parcourir le catalogue</button></div>';return;}
+const r=cartCalc();
+b.innerHTML='<div class="card"><table>'+state.cart.map(l=>'<tr><td>'+l.n+'<div class="mute">'+l.qty+' × '+F(l.p)+' ¥</div></td><td class="n">'+F(l.p*l.qty)+' ¥</td></tr>').join('')+'</table>'+
+'<div class="two"><div><label for="c-c">Livraison</label><select id="c-c">'+Object.keys(TAX).map(c=>'<option'+(c===state.country?' selected':'')+'>'+c+'</option>').join('')+'</select></div>'+
+'<div><label for="c-m">Transport</label><select id="c-m"><option value="sea"'+(state.mode==='sea'?' selected':'')+'>Maritime</option><option value="air"'+(state.mode==='air'?' selected':'')+'>Aérien</option></select></div></div>'+
+'<table style="margin-top:.5rem">'+r.lines.map(l=>'<tr><td>'+l[0]+'</td><td class="n">'+F(l[1])+' ¥</td></tr>').join('')+'<tr class="tot"><td>Total DDP à payer en une fois</td><td class="n">'+F(r.total)+' ¥<div class="mute">≈ '+F(r.total*RATE)+' FCFA · indicatif</div></td></tr></table>'+
+'<label for="c-pay">Moyen de paiement</label><select id="c-pay"><option value="">Choisir…</option><option>Mobile Money (Orange, MTN, Moov, Airtel)</option><option>Carte bancaire</option><option>Virement</option><option>WeChat Pay</option><option>Alipay</option></select>'+
+'<div class="note">Paiement intégral exigé : marchandise, fret et frais. Aucun achat n’est lancé chez le fournisseur avant sa confirmation.</div><button class="btn" id="pay" disabled>Payer et lancer la commande</button></div>';
+$('#c-c').onchange=e=>{state.country=e.target.value;$('#dest').value=e.target.value;drawCart()};$('#c-m').onchange=e=>{state.mode=e.target.value;drawCart()};
+$('#c-pay').onchange=e=>$('#pay').disabled=!e.target.value;
+$('#pay').onclick=()=>{const t=cartCalc().total;state.orders.unshift({id:'MM-'+(1000+state.orders.length*7+Math.floor(Math.random()*6)),items:state.cart.map(l=>l.n+' ×'+l.qty),total:t,country:state.country,st:0,log:[[new Date(),'Paiement intégral reçu · '+$('#c-pay').value],[new Date(),ST[0]]]});state.cart=[];drawProds();show('track');};}
+
+function drawOrders(){const b=$('#orders');
+if(!state.orders.length){b.innerHTML='<div class="card"><p>Aucune commande pour l’instant. Ajoutez des produits au panier, puis payez pour lancer le suivi.</p></div>';return;}
+b.innerHTML=state.orders.map((o,i)=>'<div class="card" style="margin-bottom:1rem"><div class="row" style="justify-content:space-between"><h3>'+o.id+'</h3><span class="chip">Payée en totalité</span></div><div class="mute">'+o.items.join(', ')+' · vers '+o.country+' · '+F(o.total)+' ¥</div><ul class="tl" style="margin:.75rem 0">'+ST.map((s,k)=>'<li class="'+(k<o.st?'done':k===o.st?'cur':'')+'">'+s+'</li>').join('')+'</ul><button class="btn alt" data-adv="'+i+'"'+(o.st>=ST.length-1?' disabled':'')+'>Avancer le statut (démo agent)</button>'+rep(o)+trk(o)+'<details style="margin-top:.6rem"><summary class="mute">Journal d’audit</summary>'+o.log.map(l=>'<div class="mute">'+l[0].toLocaleTimeString('fr-FR')+' · '+l[1]+'</div>').join('')+'</details></div>').join('');}
+$('#orders').onclick=e=>{const i=e.target.dataset.adv;if(i!==undefined){const o=state.orders[i];o.st++;o.log.push([new Date(),ST[o.st]+' · notification SMS, WhatsApp et e-mail envoyée']);drawOrders();}};
+
+$('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const R0=new FileReader();R0.onload=()=>{const u=R0.result;
+const S=[['Foshan Xinda Textile',.92],['Guangzhou Tianhe Footwear',.88],['Shenzhen Brightlink',.84],['Yiwu Kidswear',.8],['Ningbo Sunrise Energy',.77]];
+$('#phr').innerHTML='<div class="row" style="margin:1rem 0"><img src="'+u+'" alt="Photo envoyée" style="max-width:120px;border-radius:8px"><div class="mute">Recherche d’images similaires terminée (démonstration : résultats simulés).</div></div><table>'+S.map((s,i)=>'<tr><td><strong>'+s[0]+'</strong> <span class="bdg">Vérifié</span><div class="mute">Ressemblance '+Math.round(s[1]*100)+' %</div></td><td class="n">≈ '+F((18+i*3)*RATE)+' FCFA / unité<div class="mute">devis approximatif</div></td><td class="n"><button class="btn" data-ch="'+s[0]+'">Choisir</button></td></tr>').join('')+'</table>';};R0.readAsDataURL(f);};
+$('#phr').onclick=e=>{if(e.target.dataset.ch){state.cur=e.target.dataset.ch;show('msg');}};
+
+const D=[[/prix|tarif/i,'价格是多少？','可以，单价人民币48元，起订量100件。','Oui, le prix unitaire est de 48 ¥, minimum 100 pièces.'],[/quantit|minimum/i,'最低起订量是多少？','最低起订量是100件。','La quantité minimum est de 100 pièces.'],[/délai|livraison/i,'交货时间多久？','生产需要15天，然后安排质检。','Production : 15 jours, puis contrôle qualité.'],[/remise|réduction/i,'可以打折吗？','订量超过500件可以优惠5%。','Remise de 5 % au-delà de 500 pièces.']];
+function say(t,me,sub){const d=document.createElement('div');d.className='b'+(me?' me':'');d.innerHTML=t+'<small>'+sub+'</small>';$('#chat').append(d);$('#chat').scrollTop=1e5;}
+function send(){const v=$('#mi').value.trim();if(!v)return;$('#mi').value='';const m=D.find(d=>d[0].test(v))||[0,'您好','您好，请问需要什么产品？','Bonjour, de quel produit avez-vous besoin ?'];say(v,1,'中文 : '+m[1]);setTimeout(()=>say(m[2],0,'Traduit : '+m[3]),600);}
+$('#ms').onclick=send;$('#mi').onkeydown=e=>{if(e.key==='Enter')send()};
+say('Bonjour, je voudrais connaître vos conditions.',1,'中文 : 您好，我想了解你们的条件。');say('您好，欢迎！请问需要什么产品？',0,'Traduit : Bonjour, bienvenue ! De quel produit avez-vous besoin ?');
+
+function drawRef(){const r=state.ref,ok=r.sent>=50&&r.prem>=20;
+$('#refbox').innerHTML='<div class="card"><div class="mute">Votre code</div><h2>MM-AMINATA-7Q2</h2><div class="mute">Lien : marchemondial.example/r/MM-AMINATA-7Q2</div><div class="row" style="margin:.75rem 0"><button class="btn" data-r="sent">Partager sur WhatsApp (+5 invitations)</button><button class="btn alt" data-r="joined">Simuler 1 inscription</button><button class="btn alt" data-r="prem">Simuler 1 abonné premium</button></div>'+
+'<label>Invitations envoyées : '+r.sent+' / 50</label><div class="bar"><i style="width:'+Math.min(100,r.sent*2)+'%"></i></div><label>Inscrits : '+r.joined+'</label><div class="bar"><i style="width:'+Math.min(100,r.joined*2)+'%"></i></div><label>Abonnés premium : '+r.prem+' / 20</label><div class="bar"><i style="width:'+Math.min(100,r.prem*5)+'%"></i></div>'+
+(ok?'<div class="note">Objectif atteint : gain de 5 € crédité et baisse d’abonnement appliquée. Montant de la baisse : règle à définir au back-office.</div>':'<div class="note">Invitez 50 personnes dont 20 passent en premium pour gagner 5 € et réduire votre abonnement.</div>')+'</div>';}
+$('#refbox').onclick=e=>{const k=e.target.dataset.r;if(!k)return;const r=state.ref;if(k==='sent')r.sent+=5;if(k==='joined'&&r.joined<r.sent)r.joined++;if(k==='prem'&&r.prem<r.joined)r.prem++;drawRef();};
+state.rfqs=[];state.pend=[{n:'Lampe solaire rechargeable',c:'Machines et équipements',p:35,moq:50,s:'Dongguan Lumina',y:2},{n:'Perruque cheveux naturels',c:'Cosmétiques',p:150,moq:10,s:'Xuchang Hairworks',y:4}];
+const _r=$('#r-s').onclick;$('#r-s').onclick=()=>{const n=$('#r-n').value.trim();if(n)state.rfqs.push({n:esc(n),q:$('#r-q').value,c:state.country});_r();};
+function drawAdmin(){const rev=state.orders.reduce((a,o)=>a+o.total,0),k=(a,b)=>'<div><b style="font-size:1.4rem">'+a+'</b><div class="mute">'+b+'</div></div>';
+$('#adm').innerHTML='<div class="card trust" style="margin:0 0 .75rem">'+k(state.orders.length,'commandes')+k(F(rev)+' ¥','chiffre d’affaires (≈ '+F(rev*RATE)+' FCFA)')+k(PRODS.length,'produits en ligne')+k(state.pend.length,'produits à vérifier')+k(state.rfqs.length,'demandes de devis')+'</div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Back-office : tarifs et taxes</h3><div class="two"><label>Taux : FCFA pour 1 ¥<input data-t="rate" type="number" step=".1" value="'+RATE+'"></label><label>Fret maritime (¥ par m³)<input data-t="sea" type="number" value="'+FR.sea+'"></label><label>Fret aérien (¥ par kg)<input data-t="air" type="number" value="'+FR.air+'"></label></div><div class="two">'+Object.keys(TAX).map(c=>'<label>Taxes '+c+' (%)<input data-t="tax" data-c="'+c+'" type="number" value="'+Math.round(TAX[c]*100)+'"></label>').join('')+'</div></div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Espace fournisseur : publier un produit</h3><div class="two"><label>Produit<input id="f-n" placeholder="Ex. : Lampe solaire"></label><label>Catégorie<select id="f-c">'+cats.slice(1).map(c=>'<option>'+c+'</option>').join('')+'</select></label><label>Prix unitaire (¥)<input id="f-p" type="number" value="30"></label><label>Quantité minimum<input id="f-m" type="number" value="50"></label><label>Entreprise<input id="f-s" value="Dongguan Lumina"></label></div><div style="margin-top:.6rem"><button class="btn" id="f-b">Soumettre pour vérification</button></div></div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Back-office : fournisseurs à vérifier</h3>'+(state.pend.length?'<table>'+state.pend.map((p,i)=>'<tr><td><b>'+p.n+'</b><div class="mute">'+p.s+' · '+p.c+' · '+F(p.p)+' ¥ · min. '+p.moq+'</div></td><td class="n"><button class="btn" data-ok="'+i+'">Valider et publier</button></td></tr>').join('')+'</table>':'<p class="mute">Aucun produit en attente. Un fournisseur n’est publié qu’après vérification.</p>')+'</div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Back-office : demandes de devis</h3>'+(state.rfqs.length?'<table>'+state.rfqs.map(r=>'<tr><td>'+r.n+'</td><td class="n">'+r.q+' unités · '+r.c+'</td></tr>').join('')+'</table>':'<p class="mute">Aucune demande. Envoyez-en une depuis « Demande de devis ».</p>')+'</div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Back-office : tarifs voyage (¥)</h3><div class="two">'+[['hotel','Hôtel par nuit'],['apt','Appartement par nuit'],['inv','Lettre d’invitation'],['trf','Transfert aéroport'],['acc','Accompagnateur par jour'],['ear','Écouteurs par jour']].map(x=>'<label>'+x[1]+'<input data-t="tr" data-c="'+x[0]+'" type="number" value="'+TR[x[0]]+'"></label>').join('')+'</div></div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Back-office : demandes médicales (accès restreint)</h3>'+(state.med.length?'<table>'+state.med.map(m=>'<tr><td><b>'+m.id+'</b><div class="mute">'+m.sp+' · '+m.v+' · '+m.a+' accompagnant(s) · '+m.h+'</div></td><td class="n mute">Dossier médical : accès restreint</td></tr>').join('')+'</table>':'<p class="mute">Aucune demande. Les données de santé ne doivent être vues que par un gestionnaire habilité.</p>')+'</div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Back-office : demandes de voyage</h3>'+(state.trips.length?'<table>'+state.trips.map(t=>'<tr><td><b>'+t.id+'</b><div class="mute">'+t.c+' · arrivée '+t.d+' · '+t.n+' service(s)</div></td><td class="n">'+F(t.tot)+' ¥</td></tr>').join('')+'</table>':'<p class="mute">Aucune demande. Envoyez-en une depuis « Voyage en Chine ».</p>')+'</div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>Espace agent terrain : saisir un rapport</h3>'+(state.orders.length?'<div class="two"><label>Commande<select id="a-o">'+state.orders.map((o,i)=>'<option value="'+i+'">'+o.id+'</option>').join('')+'</select></label><label>Type de rapport<select id="a-t"><option>Contrôle qualité</option><option>Chargement</option></select></label><label>Résultat<select id="a-r"><option>Conforme</option><option>Anomalie signalée</option></select></label><label>Photos ou vidéos<input id="a-f" type="file" accept="image/*,video/*" multiple></label></div><label>Observations<input id="a-n" placeholder="Ex. : 100 pièces vérifiées, emballage conforme"></label><div style="margin-top:.6rem"><button class="btn" id="a-b">Envoyer le rapport au client</button></div>':'<p class="mute">Passez d’abord une commande depuis le panier : un rapport se rattache à une commande.</p>')+'</div>'+
+'<div class="card"><h3>Back-office : commandes</h3>'+(state.orders.length?'<table>'+state.orders.map((o,i)=>'<tr><td><b>'+o.id+'</b><div class="mute">'+o.country+' · '+F(o.total)+' ¥</div></td><td>'+ST[o.st]+'</td><td class="n"><button class="btn alt" data-aa="'+i+'"'+(o.st>=ST.length-1?' disabled':'')+'>Étape suivante</button></td></tr>').join('')+'</table>':'<p class="mute">Aucune commande. Passez-en une depuis le panier.</p>')+'</div>';}
+$('#adm').oninput=e=>{const t=e.target.dataset.t,v=+e.target.value;if(!t||!(v>=0))return;if(t==='rate'&&v>0){RATE=v;$('#rate').textContent='1 ¥ = '+String(RATE).replace('.',',')+' FCFA · relevé 00 h 01 Guangzhou · prix indicatif';}if(t==='sea'||t==='air')FR[t]=v;if(t==='tax')TAX[e.target.dataset.c]=v/100;if(t==='tr')TR[e.target.dataset.c]=v;drawProds();drawSim();tripCalc();};
+$('#adm').onclick=e=>{const d=e.target.dataset;
+if(e.target.id==='a-b'){const o=state.orders[+$('#a-o').value];if(!o)return;const t=$('#a-t').value,r=$('#a-r').value,n=esc($('#a-n').value);Promise.all([...$('#a-f').files].map(f=>f.type.startsWith('video')?{u:URL.createObjectURL(f),v:1}:new Promise(ok=>{const R=new FileReader();R.onload=()=>ok({u:R.result});R.readAsDataURL(f)}))).then(fs=>{(o.rep=o.rep||[]).push({t,r,n,f:fs,d:new Date()});o.log.push([new Date(),t+' ('+r+') : '+fs.length+' fichier(s) ajouté(s) · client notifié par SMS, WhatsApp et e-mail']);drawAdmin();});}
+if(e.target.id==='f-b'){const n=$('#f-n').value.trim();if(!n){$('#f-n').focus();return;}state.pend.push({n:esc(n),c:$('#f-c').value,p:+$('#f-p').value||1,moq:+$('#f-m').value||1,s:esc($('#f-s').value||'Fournisseur'),y:1});drawAdmin();}
+if(d.ok!==undefined){const p=state.pend.splice(+d.ok,1)[0];PRODS.push({...p,id:Date.now(),w:1,v:.005,e:'🆕',col:'#E5E7EB'});drawProds();drawAdmin();}
+if(d.aa!==undefined){const o=state.orders[+d.aa];o.st++;o.log.push([new Date(),ST[o.st]+' · notification envoyée']);drawAdmin();}};
+function rep(o){if(!o.rep||!o.rep.length)return '<p class="mute" style="margin:.6rem 0">Aucun rapport d’inspection pour l’instant. Les photos et vidéos de contrôle et de chargement apparaîtront ici.</p>';
+return '<h3 style="margin-top:.75rem">Rapports d’inspection</h3>'+o.rep.map(r=>'<div class="note"><b>'+r.t+'</b> · <span class="'+(r.r==='Conforme'?'':'warn')+'">'+r.r+'</span> · '+r.d.toLocaleString('fr-FR')+(r.n?'<div>'+r.n+'</div>':'')+'<div class="row" style="margin-top:.4rem">'+(r.f.length?r.f.map(f=>f.v?'<video src="'+f.u+'" controls style="height:90px;border-radius:8px"></video>':'<img src="'+f.u+'" alt="Photo du rapport" style="height:90px;border-radius:8px">').join(''):'<span class="mute">Aucun fichier joint</span>')+'</div></div>').join('');}
+state.trips=[];
+function tripCalc(){const n=Math.max(1,+$('#t-n').value||1),h=$('#t-h').value,L=[];
+if(h==='hotel')L.push(['Hôtel partenaire ('+n+' nuits)',TR.hotel*n]);if(h==='apt')L.push(['Appartement meublé ('+n+' nuits)',TR.apt*n]);
+if($('#t-i').checked)L.push(['Lettre d’invitation officielle',TR.inv]);if($('#t-t').checked)L.push(['Transfert aéroport aller-retour',TR.trf]);
+if($('#t-a').checked)L.push(['Accompagnateur français ou anglais ('+n+' jours)',TR.acc*n]);if($('#t-e').checked)L.push(['Écouteurs traducteurs ('+n+' jours)',TR.ear*n]);
+const tot=L.reduce((a,l)=>a+l[1],0);
+$('#t-tot').innerHTML=L.length?'<table>'+L.map(l=>'<tr><td>'+l[0]+'</td><td class="n">'+F(l[1])+' ¥</td></tr>').join('')+'<tr class="tot"><td>Total estimé</td><td class="n">'+F(tot)+' ¥<div class="mute">≈ '+F(tot*RATE)+' FCFA · indicatif</div></td></tr></table>':'<p class="mute">Choisissez au moins un service ou un hébergement.</p>';return{L,tot};}
+['t-c','t-d','t-n','t-h','t-i','t-t','t-a','t-e'].forEach(i=>$('#'+i).oninput=tripCalc);tripCalc();
+$('#t-b').onclick=()=>{const r=tripCalc();if(!r.L.length)return;const id='VY-'+(300+state.trips.length);state.trips.push({id,c:$('#t-c').value,d:$('#t-d').value||'à définir',tot:r.tot,n:r.L.length});$('#t-o').innerHTML='<div class="note">Demande '+id+' envoyée pour '+$('#t-c').value+'. L’équipe confirme chaque service sous 24 h par WhatsApp et e-mail.</div>';};
+$('#g-q').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#g-l details').forEach(d=>{const m=d.textContent.toLowerCase().includes(q);d.hidden=!m;if(q&&m)d.open=true;});};
+const DX=new Map(),DS=[];`Rechercher|Search
+Que cherchez-vous en Chine ?|What are you looking for in China?
+Rechercher par photo|Search by photo
+Livraison vers :|Deliver to:
+Pays de livraison|Delivery country
+Catégories|Categories
+Messages|Messages
+Commandes|Orders
+Panier|Cart
+Accueil|Home
+Demande de devis|Request a quote
+Simulateur|Simulator
+Trouver par photo|Search by photo
+Voyage en Chine|Trip to China
+Guide Chine|China guide
+Messagerie|Chat
+Suivi|Tracking
+Parrainage|Referral
+Espace pro|Pro area
+Les usines chinoises, livrées chez vous.|Chinese factories, delivered to your door.
+Fournisseurs vérifiés, paiement protégé, contrôle qualité photo et vidéo, livraison porte à porte jusqu’à votre ville.|Verified suppliers, protected payment, photo and video quality checks, door-to-door delivery to your city.
+Demander 3 offres|Get 3 offers
+Calculer mon coût livré|Calculate my delivered cost
+Bienvenue|Welcome
+Achetez depuis 20 000 FCFA, payez en Mobile Money ou WeChat Pay.|Buy from 20,000 FCFA and pay with Mobile Money or WeChat Pay.
+Parrainer des amis|Refer friends
+Fournisseurs vérifiés|Verified suppliers
+Documents contrôlés avant publication|Documents checked before listing
+Paiement protégé|Protected payment
+Aucun achat sans paiement confirmé|No purchase without confirmed payment
+Contrôle qualité|Quality control
+Photos et vidéos avant expédition|Photos and videos before shipping
+Porte à porte|Door to door
+Du fournisseur à votre adresse (DDP)|From supplier to your address (DDP)
+Produits phares|Featured products
+Résultats|Results
+Toutes les catégories|All categories
+Tissus et pagnes|Fabrics and wax prints
+Téléphonie|Phones
+Technologie|Technology
+Chaussures et sacs|Shoes and bags
+Machines et équipements|Machinery and equipment
+Cosmétiques|Cosmetics
+Habits enfants|Kids’ clothing
+Tissu bazin riche, 10 yards|Rich bazin fabric, 10 yards
+Pagne wax 6 yards|Wax print cloth, 6 yards
+Smartphone Android 6,5"|Android smartphone 6.5"
+Écouteurs Bluetooth sans fil|Wireless Bluetooth earbuds
+Chaussures de sport homme|Men’s sports shoes
+Sac à main femme cuir PU|Women’s PU leather handbag
+Kit solaire 300 W complet|Complete 300 W solar kit
+Moulin à grains industriel|Industrial grain mill
+Crème cosmétique 250 ml|Cosmetic cream 250 ml
+Habits enfants, lot de 20|Kids’ clothes, pack of 20
+Ajouter|Add
+Contacter|Contact
+Simuler|Simulate
+Aucun produit trouvé. Lancez une demande de devis : nous cherchons pour vous.|No product found. Send a quote request: we will search for you.
+Vous ne trouvez pas votre produit ?|Can’t find your product?
+Décrivez-le : notre équipe contacte les usines et vous envoie 2 à 3 offres comparées.|Describe it: our team contacts the factories and sends you 2 to 3 compared offers.
+Produit recherché|Product wanted
+Quantité|Quantity
+Détails (matière, couleur, budget)|Details (material, color, budget)
+Envoyer la demande|Send request
+Simulateur de devis|Quote simulator
+Du prix usine (EXW) à la livraison porte à porte (DDP). Facturation réelle en yuan (RMB).|From factory price (EXW) to door-to-door delivery (DDP). Actual billing in yuan (RMB).
+Prix unitaire (¥)|Unit price (¥)
+Poids total (kg)|Total weight (kg)
+Volume total (m³)|Total volume (m³)
+Pays de destination|Destination country
+Transport|Shipping
+Maritime|Sea
+Aérien|Air
+Poste|Item
+Facturé (¥)|Billed (¥)
+Indicatif (FCFA)|Indicative (FCFA)
+Prix usine (EXW)|Factory price (EXW)
+Transport local en Chine + export|Local China transport + export
+Assurance|Insurance
+Transit et dédouanement|Transit and customs clearance
+Livraison finale|Final delivery
+Commission Marché Mondial (5 %)|Marché Mondial commission (5 %)
+Estimation valable 7 jours. Montants en FCFA indicatifs ; facture en yuan au taux de 00 h 01 (Guangzhou). Barèmes : exemples à remplacer au back-office.|Estimate valid for 7 days. FCFA amounts are indicative; the invoice is in yuan at the 00:01 (Guangzhou) rate. Rates and taxes: examples to replace in the back-office.
+Envoyez la photo d’un produit : nous proposons 5 fournisseurs avec un devis approximatif.|Send a photo of a product: we suggest 5 suppliers with an approximate quote.
+Recherche d’images similaires terminée (démonstration : résultats simulés).|Similar image search complete (demo: simulated results).
+devis approximatif|approximate quote
+Choisir|Choose
+Messagerie traduite|Translated chat
+Écrivez en français : le fournisseur lit en chinois, et inversement.|Write in French: the supplier reads Chinese, and the other way round.
+Votre message en français|Your message in French
+Envoyer|Send
+Panier et paiement|Cart and payment
+Votre panier est vide.|Your cart is empty.
+Parcourir le catalogue|Browse the catalog
+Livraison|Delivery
+Total DDP à payer en une fois|Total DDP to pay in one payment
+Moyen de paiement|Payment method
+Choisir…|Choose…
+Carte bancaire|Bank card
+Virement|Bank transfer
+Paiement intégral exigé : marchandise, fret et frais. Aucun achat n’est lancé chez le fournisseur avant sa confirmation.|Full payment required: goods, freight and fees. No purchase is placed with the supplier before it is confirmed.
+Payer et lancer la commande|Pay and place the order
+Suivi des commandes|Order tracking
+Aucune commande pour l’instant. Ajoutez des produits au panier, puis payez pour lancer le suivi.|No orders yet. Add products to your cart, then pay to start tracking.
+Payée en totalité|Paid in full
+Avancer le statut (démo agent)|Advance status (agent demo)
+Journal d’audit|Audit log
+Rapports d’inspection|Inspection reports
+Aucun rapport d’inspection pour l’instant. Les photos et vidéos de contrôle et de chargement apparaîtront ici.|No inspection report yet. Quality-check and loading photos and videos will appear here.
+Votre code|Your code
+Partager sur WhatsApp (+5 invitations)|Share on WhatsApp (+5 invitations)
+Simuler 1 inscription|Simulate 1 sign-up
+Simuler 1 abonné premium|Simulate 1 premium subscriber
+Invitez 50 personnes dont 20 passent en premium pour gagner 5 € et réduire votre abonnement.|Invite 50 people, 20 of whom go premium, to earn €5 and reduce your subscription.
+Objectif atteint : gain de 5 € crédité et baisse d’abonnement appliquée. Montant de la baisse : règle à définir au back-office.|Goal reached: €5 credited and subscription discount applied. Discount amount: rule to be defined in the back-office.
+Voyage d’affaires en Chine|Business trip to China
+Invitation, hébergement, transfert, accompagnateur : tout est réservé au même endroit.|Invitation, accommodation, transfer, escort: everything booked in one place.
+Ville de destination|Destination city
+Date d’arrivée|Arrival date
+Durée du séjour (nuits)|Length of stay (nights)
+Hébergement|Accommodation
+Hôtel partenaire|Partner hotel
+Appartement meublé (long séjour)|Furnished apartment (long stay)
+Aucun|None
+Lettre d’invitation officielle et réservation d’hôtel pour le visa|Official invitation letter and hotel booking for the visa
+Transfert aéroport aller-retour|Round-trip airport transfer
+Accompagnateur parlant français ou anglais|French or English-speaking escort
+Location d’écouteurs traducteurs|Translation earbuds rental
+Total estimé|Estimated total
+Le visa est délivré uniquement par le consulat de Chine. Marché Mondial prépare le dossier et les justificatifs. Tarifs d’exemple, à remplacer.|The visa is issued only by the Chinese consulate. Marché Mondial prepares the file and supporting documents. Example prices, to be replaced.
+Choisissez au moins un service ou un hébergement.|Choose at least one service or accommodation.
+Lettre d’invitation officielle|Official invitation letter
+Transfert aéroport aller-retour|Round-trip airport transfer
+Guide pratique de la Chine|Practical guide to China
+Où acheter quoi : villes et spécialités|Where to buy what: cities and specialties
+Transports : métro, train et taxi|Transport: metro, train and taxi
+Payer en Chine : WeChat Pay et Alipay|Paying in China: WeChat Pay and Alipay
+Téléphone et Internet sur place|Phone and Internet on site
+Restaurants et menus|Restaurants and menus
+Négocier et se comporter avec un fournisseur|Negotiating and dealing with a supplier
+Interdits et règles à connaître|Prohibitions and rules to know
+Numéros utiles|Useful numbers
+Back-office : tarifs et taxes|Back-office: rates and taxes
+Espace fournisseur : publier un produit|Supplier area: publish a product
+Soumettre pour vérification|Submit for review
+Back-office : fournisseurs à vérifier|Back-office: suppliers to verify
+Valider et publier|Approve and publish
+Back-office : demandes de devis|Back-office: quote requests
+Back-office : commandes|Back-office: orders
+Back-office : demandes de voyage|Back-office: trip requests
+Espace agent terrain : saisir un rapport|Field agent area: enter a report
+Envoyer le rapport au client|Send report to customer
+Étape suivante|Next step
+~dès |from 
+~ unités| units
+~Livré à |Delivered to 
+~ / unité (indicatif)| / unit (indicative)
+~ ans| yrs
+~Vérifié|Verified
+~Droits et taxes|Duties and taxes
+~Fret maritime|Sea freight
+~Fret aérien|Air freight
+~Ressemblance |Match 
+~ nuits| nights
+~ jours| days
+~Hôtel partenaire|Partner hotel
+~Appartement meublé|Furnished apartment
+~Accompagnateur français ou anglais|French or English escort
+~Écouteurs traducteurs|Translation earbuds
+~Traduit :|Translated:
+~Fournisseur :|Supplier:
+~Lien :|Link:
+~Invitations envoyées :|Invitations sent:
+~Inscrits :|Signed up:
+~Abonnés premium :|Premium subscribers:
+~ · vers | · to 
+~relevé 00 h 01 Guangzhou|rate set at 00:01 Guangzhou time
+~prix indicatif|indicative price
+~ · indicatif| · indicative
+~Paiement intégral reçu|Full payment received
+~ notification SMS, WhatsApp et e-mail envoyée| notification sent by SMS, WhatsApp and email
+~Commande confirmée|Order confirmed
+~Marchandise en préparation|Goods being prepared
+~Contrôle qualité effectué|Quality check done
+~Marchandise collectée|Goods collected
+~Reçue en entrepôt|Received at warehouse
+~Colisage terminé|Packing complete
+~En attente d’expédition|Awaiting shipment
+~Expédiée|Shipped
+~En transit international|In international transit
+~Arrivée au pays de destination|Arrived in destination country
+~En cours de dédouanement|In customs clearance
+~En livraison|Out for delivery
+~Livrée au client|Delivered to customer
+~Commande clôturée|Order closed`.split('\n').forEach(l=>{const[a,b]=l.split('|');if(a[0]==='~')DS.push([a.slice(1),b]);else DX.set(a,b);});
+DS.sort((a,b)=>b[0].length-a[0].length);
+let EN=false,busy=false;const OT=new Map(),OA=new Map();
+const T=s=>{const k=s.trim();if(DX.has(k))return s.replace(k,DX.get(k));let r=s;for(const[f,e]of DS)if(r.includes(f))r=r.split(f).join(e);return r;};
+function apply(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())L.push(n);
+L.forEach(n=>{const p=n.parentElement;if(!p||p.closest('[data-notr],script,style')||(p.tagName==='OPTION'&&!p.hasAttribute('value')&&p.parentElement.id!=='c-pay'))return;const v=OT.get(n);let o=n.data;if(v&&o===v.t)o=v.o;const t=T(o);if(t!==o){OT.set(n,{o,t});n.data=t;}else OT.delete(n);});
+(root.querySelectorAll?[root,...root.querySelectorAll('[placeholder],[aria-label]')]:[]).forEach(el=>['placeholder','aria-label'].forEach(a=>{const o=el.getAttribute&&el.getAttribute(a);if(!o)return;const k=el.id+a,v=OA.get(el)||{};const t=T(v[a]&&v[a].t===o?v[a].o:o);if(t!==o){v[a]={o:v[a]&&v[a].t===o?v[a].o:o,t};OA.set(el,v);el.setAttribute(a,t);}}));}
+function restore(){OT.forEach((v,n)=>{if(n.data===v.t)n.data=v.o;});OT.clear();OA.forEach((v,el)=>{for(const a in v)if(el.getAttribute(a)===v[a].t)el.setAttribute(a,v[a].o);});OA.clear();}
+new MutationObserver(ms=>{if(busy||!EN)return;busy=true;ms.forEach(m=>m.addedNodes.forEach(a=>apply(a.nodeType===1?a:a.parentElement)));busy=false;}).observe(document.body,{childList:true,subtree:true});
+$('#lg').onclick=()=>{EN=!EN;busy=true;document.documentElement.lang=EN?'en':'fr';if(EN)apply(document.body);else restore();busy=false;$('#lg').textContent=EN?'Français':'English';};
+const ZC=['面料和蜡染布','手机','科技产品','鞋包','机械设备','化妆品','童装'],ZS=['订单已确认','备货中','质检完成','货物已提取','已入仓','打包完成','待发运','已发运','国际运输中','已到达目的国','清关中','派送中','已送达客户','订单已关闭'];
+function drawSup(){
+$('#sup').innerHTML='<div class="card" style="margin-bottom:.75rem"><h3>发布新产品</h3><div class="two"><label>产品名称<input id="u-n"></label><label>类别<select id="u-c">'+cats.slice(1).map((c,i)=>'<option value="'+c+'">'+ZC[i]+'</option>').join('')+'</select></label><label>单价（人民币）<input id="u-p" type="number" value="30"></label><label>最小起订量<input id="u-m" type="number" value="50"></label><label>公司名称<input id="u-s" value="Dongguan Lumina"></label></div><div style="margin-top:.6rem"><button class="btn" id="u-b">提交审核</button></div><div id="u-o"></div></div>'+
+'<div class="card" style="margin-bottom:.75rem"><h3>客户询价</h3>'+(state.rfqs.length?'<table>'+state.rfqs.map((r,i)=>'<tr><td><b>'+r.n+'</b><div class="mute">'+r.q+' 件 · '+r.c+'</div></td><td class="n">'+(r.done?'已报价':'<button class="btn" data-q="'+i+'">报价</button>')+'</td></tr>').join('')+'</table>':'<p class="mute">暂无询价。客户在“Demande de devis”页面提交后会显示在这里。</p>')+'</div>'+
+'<div class="card"><h3>订单与质检</h3>'+(state.orders.length?'<table>'+state.orders.map((o,i)=>'<tr><td><b>'+o.id+'</b><div class="mute">状态：'+ZS[o.st]+' · 质检报告：'+(o.rep?o.rep.length:0)+' 份</div></td><td class="n">'+(o.st===0?'<button class="btn" data-oc="'+i+'">确认备货</button>':'已确认备货')+'</td></tr>').join('')+'</table>':'<p class="mute">暂无订单。客户全额付款后，订单会出现在这里。</p>')+'</div>';}
+$('#sup').onclick=e=>{const d=e.target.dataset;
+if(e.target.id==='u-b'){const n=$('#u-n').value.trim();if(!n){$('#u-n').focus();return;}state.pend.push({n:esc(n),c:$('#u-c').value,p:+$('#u-p').value||1,moq:+$('#u-m').value||1,s:esc($('#u-s').value||'Fournisseur'),y:1});drawSup();$('#u-o').innerHTML='<div class="note">已提交，平台审核通过后将上架。</div>';}
+if(d.q!==undefined){state.rfqs[+d.q].done=1;drawSup();}
+if(d.oc!==undefined){const o=state.orders[+d.oc];if(o.st===0){o.st=1;o.log.push([new Date(),ST[1]+' · 供应商已确认备货 (fournisseur)']);}drawSup();}};
+function trk(o){let h='';if(o.tr&&(o.tr.c||o.tr.n))h+='<div class="note">Transporteur : '+(o.tr.c||'à confirmer')+' · N° de suivi : '+(o.tr.n||'à confirmer')+'</div>';if(o.pod)h+='<div class="note">Marchandise remise à '+o.pod.n+' · '+o.pod.d.toLocaleString('fr-FR')+'</div>';return h;}
+function drawRel(){const L=state.orders.map((o,i)=>[o,i]).filter(([o])=>o.st>=5);
+$('#rel').innerHTML=L.length?L.map(([o,i])=>{const nx=o.st<ST.length-1?ST[o.st+1]:null;
+return '<div class="card" style="margin-bottom:.75rem"><div class="row" style="justify-content:space-between"><h3>'+o.id+'</h3><span class="chip">'+ST[o.st]+'</span></div><div class="mute">Destination : '+o.country+'</div>'+
+'<div class="two"><label>Transporteur<input data-k="car" data-i="'+i+'" value="'+(o.tr?o.tr.c:'')+'" placeholder="Ex. : compagnie maritime"></label><label>Numéro de suivi<input data-k="no" data-i="'+i+'" value="'+(o.tr?o.tr.n:'')+'" placeholder="Conteneur ou lettre de transport"></label></div>'+
+(o.st===10?docsHtml(o,i):'')+(o.st===11?'<label>Nom de la personne qui reçoit la marchandise<input id="rc-'+i+'"></label>':'')+
+'<div style="margin-top:.6rem">'+(nx?'<button class="btn" data-adv2="'+i+'">Passer à : '+nx+'</button>':'<span class="mute">Commande terminée.</span>')+'</div></div>';}).join(''):'<div class="card"><p>Aucune commande à traiter. Une commande arrive ici dès que son colisage est terminé : avancez-la jusqu’à « Colisage terminé » depuis l’Espace pro.</p></div>';}
+$('#rel').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const o=state.orders[+e.target.dataset.i];o.tr=o.tr||{c:'',n:''};o.tr[k==='car'?'c':'n']=esc(e.target.value);};
+$('#rel').onclick=e=>{const i=e.target.dataset.adv2;if(i===undefined)return;const o=state.orders[+i];
+if(o.st===10&&!(o.docs&&DOCS.every((_,k)=>o.docs[k]))){$('#dm-'+i).textContent='Cochez tous les documents de dédouanement avant de passer à la livraison.';return;}
+if(o.st===11){const nm=$('#rc-'+i).value.trim();if(!nm){$('#rc-'+i).focus();return;}o.pod={n:esc(nm),d:new Date()};}
+o.st++;o.log.push([new Date(),ST[o.st]+(o.tr&&o.tr.n?' · suivi '+o.tr.n:'')+' · notification SMS, WhatsApp et e-mail envoyée']);drawRel();};
+DX.set('Transitaire','Forwarder');DX.set('Transitaire et relais pays','Forwarder and local relay');
+DS.push(['Transporteur :','Carrier:'],['N° de suivi :','Tracking no.:'],['Marchandise remise à ','Goods handed over to '],['à confirmer','to be confirmed']);DS.sort((a,b)=>b[0].length-a[0].length);
+PRODS.push({id:11,n:'Vitamine C 1000 mg, capsules',c:'Compléments alimentaires',p:38,moq:200,w:.15,v:.0004,e:'💊',col:'#FBE7A8',s:'Hangzhou Vitalis Health',y:6,reg:true},{id:12,n:'Collagène en poudre 300 g',c:'Compléments alimentaires',p:55,moq:100,w:.4,v:.001,e:'🥤',col:'#F5CFC9',s:'Hangzhou Vitalis Health',y:6,reg:true},{id:13,n:'Extrait de ginseng, 30 flacons de 10 ml',c:'Compléments alimentaires',p:80,moq:100,w:.5,v:.0012,e:'🌿',col:'#CFE8DF',s:'Changchun Herbal Co',y:8,reg:true});
+cats.push('Compléments alimentaires');$('#sc').innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');ZC.push('保健品 / 膳食补充剂');
+state.med=[];state.medPick='';
+const MS=['Multispécialités','Oncologie','Pédiatrie','Médecine générale','Rhumatologie','Gynécologie-obstétrique','Radiologie','Chirurgie générale'];
+const HOSP=[
+{n:'Peking Union Medical College Hospital (PUMCH)',v:'Pékin',t:['Multispécialités','Rhumatologie','Gynécologie-obstétrique','Radiologie','Chirurgie générale'],d:'Classé n° 1 au classement général de l’université Fudan pendant de nombreuses années. Premier rang dans plusieurs spécialités lors de l’édition 2020 : radiologie, rhumatologie, gynécologie-obstétrique, chirurgie générale.'},
+{n:'West China Hospital, Sichuan University',v:'Chengdu',t:['Multispécialités'],d:'Régulièrement dans le trio de tête du classement général (éditions 2016 et 2021).'},
+{n:'Hôpital général de l’Armée populaire de libération (301)',v:'Pékin',t:['Multispécialités'],d:'Dans le trio de tête du classement général en 2016 et en 2021.'},
+{n:'Ruijin Hospital',v:'Shanghai',t:['Multispécialités'],d:'Parmi les dix premiers du classement général 2021.'},
+{n:'Zhongshan Hospital, Fudan University',v:'Shanghai',t:['Médecine générale'],d:'Premier du classement 2021 en médecine générale, selon l’indice de qualité publié.'},
+{n:'Children’s Hospital of Fudan University',v:'Shanghai',t:['Pédiatrie'],d:'Très réputé en pédiatrie.'},
+{n:'First Affiliated Hospital, Sun Yat-sen University',v:'Guangzhou',t:['Multispécialités'],d:'Grand hôpital de Guangzhou, ville des marchés et de la foire de Canton : pratique pour combiner voyage d’affaires et soins.'},
+{n:'Tongji Hospital',v:'Wuhan',t:['Multispécialités'],d:'Trente-quatre de ses spécialités figurent au classement des spécialités (42 évaluées), dans une édition récente.'},
+{n:'Cancer Hospital, Chinese Academy of Medical Sciences',v:'Pékin',t:['Oncologie'],d:'Cité parmi les établissements de référence pour le traitement des cancers en Chine.'}];
+$('#m-s').innerHTML='<option>Toutes les spécialités</option>'+MS.map(s=>'<option>'+s+'</option>').join('');
+$('#m-sp').innerHTML=MS.slice(1).map(s=>'<option>'+s+'</option>').join('')+'<option>Autre ou je ne sais pas</option>';
+function drawMed(){const s=$('#m-s').value;
+$('#m-h').innerHTML=HOSP.map((h,i)=>[h,i]).filter(([h])=>s==='Toutes les spécialités'||h.t.includes(s)).map(([h,i])=>'<div class="card"><h3>'+h.n+'</h3><div class="row" style="margin:.25rem 0"><span class="chip">'+h.v+'</span>'+h.t.map(t=>'<span class="chip" style="background:var(--bg);color:var(--mute)">'+t+'</span>').join('')+'</div><p class="mute" style="margin:.4rem 0">'+h.d+'</p><p class="mute" style="margin:0 0 .6rem">Accueil des patients étrangers : à confirmer avant toute demande.</p><button class="btn alt" data-h="'+i+'">Demander un avis</button></div>').join('')||'<p class="mute">Aucun établissement pour cette spécialité.</p>';}
+$('#m-s').onchange=drawMed;
+$('#m-h').onclick=e=>{const i=e.target.dataset.h;if(i===undefined)return;state.medPick=HOSP[+i].n;$('#m-pk').textContent='Établissement souhaité : '+state.medPick;$('#m-f').scrollIntoView({behavior:'smooth'});};
+$('#m-b').onclick=()=>{if(!$('#m-k').checked){$('#m-o').innerHTML='<div class="note warn">Cochez la case de consentement pour envoyer la demande.</div>';return;}const id='MED-'+(500+state.med.length);state.med.push({id,sp:$('#m-sp').value,v:$('#m-v').value,a:$('#m-a').value,h:state.medPick||'à proposer'});$('#m-o').innerHTML='<div class="note">Demande '+id+' envoyée. Un conseiller vous contacte sous 48 h. Votre dossier médical sera demandé par un canal sécurisé, jamais par ce formulaire.</div>';};
+[['Tourisme médical','Medical tourism'],['Tourisme médical en Chine','Medical tourism in China'],['Compléments alimentaires','Dietary supplements'],['Produit réglementé : autorisation sanitaire à vérifier','Regulated product: health authorization to be checked'],['Vitamine C 1000 mg, capsules','Vitamin C 1000 mg, capsules'],['Collagène en poudre 300 g','Collagen powder 300 g'],['Extrait de ginseng, 30 flacons de 10 ml','Ginseng extract, 30 vials of 10 ml'],['Toutes les spécialités','All specialties'],['Les spécialités médicales','Medical specialties'],['Comment ça marche','How it works'],['Faire une demande','Make a request'],['Demander un avis','Request an opinion'],['Multispécialités','Multi-specialty']].forEach(([a,b])=>DX.set(a,b));
+const DOCS=['Facture commerciale','Liste de colisage','Connaissement ou lettre de transport aérien','Déclaration en douane','Quittance de paiement des droits et taxes'];
+function docsHtml(o,i){return '<div class="note"><b>Documents de dédouanement</b> (tous requis avant la livraison)'+DOCS.map((d,k)=>'<label style="display:flex;gap:.5rem;align-items:center;margin:.3rem 0"><input type="checkbox" style="width:auto" data-dk="'+k+'" data-i="'+i+'"'+(o.docs&&o.docs[k]?' checked':'')+'>'+d+'</label>').join('')+'<div class="warn" id="dm-'+i+'"></div></div>';}
+$('#rel').onchange=e=>{const k=e.target.dataset.dk;if(k===undefined)return;const o=state.orders[+e.target.dataset.i];o.docs=o.docs||{};o.docs[+k]=e.target.checked;};
+`Les meilleurs hôpitaux et cliniques de Chine, leurs spécialités, et un accompagnement complet de la demande jusqu’au retour.|The best hospitals and clinics in China, their specialties, and full support from your request to your return.
+Important :|Important:
+Marché Mondial n’est pas un prestataire de soins et ne donne ni diagnostic ni avis médical. Les classements mesurent la réputation et ne garantissent aucun résultat. Parlez-en à votre médecin avant tout projet de soins à l’étranger.|Marché Mondial is not a healthcare provider and gives no diagnosis or medical advice. Rankings measure reputation and guarantee no result. Talk to your doctor before planning any treatment abroad.
+Le classement annuel de l’institut de gestion hospitalière de l’université Fudan (Shanghai) évalue une quarantaine de spécialités cliniques et désigne les 10 meilleurs hôpitaux de chacune : oncologie, pédiatrie, médecine générale, rhumatologie, gynécologie-obstétrique, radiologie, chirurgie générale, et bien d’autres. Il change chaque année : vérifiez toujours l’édition la plus récente.|The annual ranking by Fudan University’s Hospital Management Institute (Shanghai) evaluates around forty clinical specialties and names the top 10 hospitals in each: oncology, pediatrics, general medicine, rheumatology, obstetrics and gynecology, radiology, general surgery, and many more. It changes every year: always check the latest edition.
+La médecine traditionnelle chinoise est aussi proposée dans de nombreux établissements : à confirmer au cas par cas.|Traditional Chinese medicine is also offered in many institutions: to be confirmed case by case.
+Vous envoyez votre demande ; le dossier médical est demandé ensuite par un canal sécurisé.|You send your request; your medical file is then requested through a secure channel.
+L’hôpital donne son avis et un devis personnalisé (soins et séjour).|The hospital gives its opinion and a personalized quote (care and stay).
+Vous validez et payez selon les modalités du devis.|You approve and pay according to the quote terms.
+Invitation et préparation du dossier de visa. Le visa est délivré uniquement par le consulat de Chine.|Invitation and visa file preparation. The visa is issued only by the Chinese consulate.
+Accueil à l’aéroport et logement près de l’hôpital.|Airport welcome and accommodation near the hospital.
+Interprète médical français ou anglais pendant le séjour.|French or English medical interpreter during your stay.
+Soins à l’hôpital.|Treatment at the hospital.
+Suivi : comptes rendus traduits et conseils pour le retour.|Follow-up: translated reports and advice for your return.
+Spécialité souhaitée|Preferred specialty
+Ville préférée|Preferred city
+Nombre d’accompagnants|Number of companions
+Votre besoin en quelques mots (évitez les détails médicaux)|Your need in a few words (avoid medical details)
+J’accepte que Marché Mondial traite ces informations pour préparer ma demande. Mes données de santé ne seront demandées que par un canal sécurisé.|I agree that Marché Mondial processes this information to prepare my request. My health data will only be requested through a secure channel.
+Accueil des patients étrangers : à confirmer avant toute demande.|Welcome of foreign patients: to be confirmed before any request.
+Aucun établissement pour cette spécialité.|No institution for this specialty.
+Cochez la case de consentement pour envoyer la demande.|Tick the consent box to send the request.
+Hôpital général de l’Armée populaire de libération (301)|Chinese PLA General Hospital (301)
+Pékin|Beijing
+Oncologie|Oncology
+Pédiatrie|Pediatrics
+Médecine générale|General medicine
+Rhumatologie|Rheumatology
+Gynécologie-obstétrique|Obstetrics and gynecology
+Radiologie|Radiology
+Chirurgie générale|General surgery
+Classé n° 1 au classement général de l’université Fudan pendant de nombreuses années. Premier rang dans plusieurs spécialités lors de l’édition 2020 : radiologie, rhumatologie, gynécologie-obstétrique, chirurgie générale.|Ranked no. 1 in Fudan University’s overall ranking for many years. First place in several specialties in the 2020 edition: radiology, rheumatology, obstetrics and gynecology, general surgery.
+Régulièrement dans le trio de tête du classement général (éditions 2016 et 2021).|Regularly in the top three of the overall ranking (2016 and 2021 editions).
+Dans le trio de tête du classement général en 2016 et en 2021.|In the top three of the overall ranking in 2016 and 2021.
+Parmi les dix premiers du classement général 2021.|Among the top ten of the 2021 overall ranking.
+Premier du classement 2021 en médecine générale, selon l’indice de qualité publié.|First in the 2021 general medicine ranking, according to the published quality index.
+Très réputé en pédiatrie.|Highly reputed in pediatrics.
+Grand hôpital de Guangzhou, ville des marchés et de la foire de Canton : pratique pour combiner voyage d’affaires et soins.|Major hospital in Guangzhou, city of the markets and the Canton Fair: handy for combining a business trip with care.
+Trente-quatre de ses spécialités figurent au classement des spécialités (42 évaluées), dans une édition récente.|Thirty-four of its specialties appear in the specialty ranking (42 evaluated), in a recent edition.
+Cité parmi les établissements de référence pour le traitement des cancers en Chine.|Cited among the reference institutions for cancer treatment in China.`.split('\n').forEach(l=>{const[a,b]=l.split('|');DX.set(a,b);});
+DS.push(['Demande MED-','Request MED-'],[' envoyée. Un conseiller vous contacte sous 48 h. Votre dossier médical sera demandé par un canal sécurisé, jamais par ce formulaire.',' sent. An advisor will contact you within 48 hours. Your medical file will be requested through a secure channel, never through this form.'],['Établissement souhaité : ','Preferred institution: ']);DS.sort((a,b)=>b[0].length-a[0].length);
+state.th={'Foshan Xinda Textile':[{f:'c',fr:'Bonjour, je voudrais connaître vos conditions.',zh:'您好，我想了解你们的条件。',d:new Date()},{f:'s',fr:'Bonjour, bienvenue ! De quel produit avez-vous besoin ?',zh:'您好，欢迎！请问需要什么产品？',d:new Date()}]};state.cur='Foshan Xinda Textile';state.supMe='Foshan Xinda Textile';
+const QR=[['您好，请问需要什么？','Bonjour, de quoi avez-vous besoin ?'],['单价人民币48元，起订量100件。','Le prix unitaire est de 48 ¥, minimum 100 pièces.'],['生产需要15天，然后安排质检。','Production : 15 jours, puis contrôle qualité.'],['订量超过500件可以优惠5%。','Remise de 5 % au-delà de 500 pièces.'],['我们可以按您的要求定制。','Nous pouvons personnaliser selon votre demande.'],['已发送报价单，请查收。','Devis envoyé, merci de le consulter.']];
+const sNames=()=>[...new Set([...PRODS.map(p=>p.s),state.cur,state.supMe])];
+$('#who').innerHTML='<label>Conversation avec <select id="m-th" style="width:auto;max-width:100%"></select></label>';
+function drawChat(){const t=state.th[state.cur]||[];
+$('#m-th').innerHTML=sNames().map(n=>'<option'+(n===state.cur?' selected':'')+'>'+n+'</option>').join('');
+$('#chat').innerHTML=t.length?t.map(m=>'<div class="b'+(m.f==='c'?' me':'')+'">'+m.fr+'<small>'+(m.f==='c'?'Envoyé en chinois : ':'Original en chinois : ')+m.zh+' · '+m.d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</small></div>').join(''):'<p class="mute">Aucun message. Écrivez au fournisseur ci-dessous.</p>';$('#chat').scrollTop=1e5;}
+$('#who').onchange=e=>{if(e.target.id==='m-th'){state.cur=e.target.value;drawChat();}};
+function sendC(){const v=$('#mi').value.trim();if(!v)return;$('#mi').value='';const m=D.find(d=>d[0].test(v));(state.th[state.cur]=state.th[state.cur]||[]).push({f:'c',fr:esc(v),zh:m?m[1]:'【法语原文】'+esc(v),d:new Date()});drawChat();}
+$('#ms').onclick=sendC;$('#mi').onkeydown=e=>{if(e.key==='Enter')sendC()};
+function drawSupChat(){const t=state.th[state.supMe]||[];
+$('#sup-chat').innerHTML='<div class="card" style="margin-bottom:.75rem"><h3>客户消息</h3><label>我的公司<select id="sc-me">'+sNames().map(n=>'<option'+(n===state.supMe?' selected':'')+'>'+n+'</option>').join('')+'</select></label><div class="chat" style="margin-top:.6rem">'+(t.length?t.map(m=>'<div class="b'+(m.f==='s'?' me':'')+'">'+m.zh+'<small>'+(m.f==='s'?'已翻译给客户：':'法语原文：')+m.fr+'</small></div>').join(''):'<p class="mute">暂无客户消息。客户在“Messagerie”页面发送后会显示在这里。</p>')+'</div><div class="row" style="margin:.4rem 0">'+QR.map((q,i)=>'<button class="btn alt" data-qr="'+i+'">'+q[0]+'</button>').join('')+'</div><div class="row"><div style="flex:1;min-width:180px"><input id="sc-i" placeholder="用中文回复" aria-label="回复"></div><button class="btn" id="sc-b">发送</button></div></div>';}
+function sendS(zh,fr){(state.th[state.supMe]=state.th[state.supMe]||[]).push({f:'s',zh:esc(zh),fr:fr,d:new Date()});drawSupChat();}
+$('#sup-chat').onchange=e=>{if(e.target.id==='sc-me'){state.supMe=e.target.value;drawSupChat();}};
+$('#sup-chat').onclick=e=>{const q=e.target.dataset.qr;if(q!==undefined)sendS(QR[+q][0],QR[+q][1]);if(e.target.id==='sc-b'){const v=$('#sc-i').value.trim();if(!v)return;const f=QR.find(x=>x[0]===v);sendS(v,f?f[1]:'[Message en chinois : traduction automatique indisponible dans cette démonstration]');}};
+DX.set('Conversation avec','Conversation with');DX.set('Aucun message. Écrivez au fournisseur ci-dessous.','No message yet. Write to the supplier below.');DX.set('Démonstration : ouvrez l’onglet « 供应商 (中文) » pour répondre en tant que fournisseur.','Demo: open the “供应商 (中文)” tab to reply as the supplier.');
+DS.push(['Envoyé en chinois : ','Sent in Chinese: '],['Original en chinois : ','Original in Chinese: ']);DS.sort((a,b)=>b[0].length-a[0].length);
+const CT=[['Vêtements & Accessoires','Apparel & Accessories','服装配饰'],['Tissus et pagnes','Fabrics and wax prints','面料和蜡染布'],['Électronique grand public','Consumer electronics','消费电子'],['Sports & Loisirs','Sports & Entertainment','运动休闲'],['Bijoux, Lunettes & Montres','Jewelry, Eyewear & Watches','珠宝眼镜手表'],['Emballage & Impression','Packaging & Printing','包装印刷'],['Maison & Jardin','Home & Garden','家居园艺'],['Vêtements de sport & Plein air','Sportswear & Outdoor Apparel','运动户外服装'],['Produits de beauté','Beauty Products','美容美妆'],['Chaussures & Accessoires','Shoes & Accessories','鞋类及配件'],['Bagages, Sacs, Étuis','Luggage, Bags & Cases','箱包'],['Parents, Enfants & Jouets','Parents, Kids & Toys','母婴玩具'],['Hygiène perso & Ménage','Personal Care & Household Cleaning','个人护理与家居清洁'],['Médical & Santé','Medical & Health','医疗保健'],['Compléments alimentaires','Dietary supplements','保健品 / 膳食补充剂'],['Cadeaux & Artisanat','Gifts & Crafts','礼品工艺品'],['Animalerie','Pet Supplies','宠物用品'],['Fournitures de bureau','Office & School Supplies','办公用品'],['Machines industrielles','Industrial Machinery','工业机械'],['Équipements & machines commerciaux','Commercial Equipment & Machinery','商用设备与机械'],['Machines de Bâtiment & Construction','Construction & Building Machinery','建筑工程机械'],['Construction & Immobilier','Construction & Real Estate','建筑与房地产'],['Meubles','Furniture','家具'],['Lumière & Éclairage','Lights & Lighting','灯具照明'],['Électroménager','Home Appliances','家用电器'],['Fournitures & Outils auto','Vehicle Supplies & Tools','汽车用品与工具'],['Pièces & Accessoires pour véhicules','Vehicle Parts & Accessories','车辆零配件'],['Bricolage & Quincaillerie','Tools & Hardware','五金工具'],['Énergies renouvelables','Renewable Energy','可再生能源'],['Équipements & Fournitures Électriques','Electrical Equipment & Supplies','电气设备与用品'],['Sûreté & sécurité','Safety & Security','安全防护'],['Manutention','Material Handling','物料搬运'],['Instrument & Équipement de test','Testing Instruments & Equipment','测试仪器设备'],['Transmission d’énergie','Power Transmission','动力传输'],['Composants électroniques','Electronic Components','电子元器件'],['Véhicules & Transport','Vehicles & Transportation','车辆与运输'],['Agriculture, Aliments & Boissons','Agriculture, Food & Beverage','农业食品饮料'],['Matières premières','Raw Materials','原材料'],['Services de fabrication','Manufacturing Services','制造服务'],['Services','Services','服务']];
+cats.length=0;cats.push('Toutes les catégories',...CT.map(c=>c[0]));
+ZC.length=0;CT.forEach(c=>ZC.push(c[2]));CT.forEach(c=>DX.set(c[0],c[1]));
+const MAPC={1:'Tissus et pagnes',2:'Tissus et pagnes',3:'Électronique grand public',4:'Électronique grand public',5:'Chaussures & Accessoires',6:'Bagages, Sacs, Étuis',7:'Énergies renouvelables',8:'Machines industrielles',9:'Produits de beauté',10:'Parents, Enfants & Jouets'};
+PRODS.forEach(p=>{if(MAPC[p.id])p.c=MAPC[p.id];});
+state.pend[0].c='Lumière & Éclairage';state.pend[1].c='Produits de beauté';
+$('#sc').innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');state.cat=cats[0];
+DX.set('Aucun produit en ligne pour l’instant ici. Dites-nous ce que vous cherchez : notre équipe contacte les usines et vous envoie 2 à 3 offres.','No product online here yet. Tell us what you need: our team contacts factories and sends you 2 to 3 offers.');DX.set('Demander un devis','Request a quote');
+const NP=[['Vêtements & Accessoires','Robe longue femme, coton','Women’s long cotton dress',48,50,.4,.004,'👗','Guangzhou Fashion House',8],['Sports & Loisirs','Ballon de football taille 5','Size 5 football',22,100,.4,.012,'⚽','Dongguan Sportline',7],['Bijoux, Lunettes & Montres','Lunettes de soleil polarisées','Polarized sunglasses',14,200,.05,.0004,'🕶️','Wenzhou Optic Works',6],['Emballage & Impression','Boîtes d’emballage cartonnées imprimées','Printed cardboard packaging boxes',3,1000,.08,.003,'📦','Dongguan Packwell',9],['Maison & Jardin','Set de casseroles inox, 8 pièces','Stainless steel cookware set, 8 pieces',185,30,6,.04,'🍳','Chaozhou Homeware',10],['Vêtements de sport & Plein air','Veste imperméable de randonnée','Waterproof hiking jacket',95,50,.6,.006,'🧥','Ningbo Outdoor Gear',6],['Hygiène perso & Ménage','Détergent liquide 5 L','Liquid detergent 5 L',16,300,5.2,.006,'🧼','Guangzhou CleanPro',5],['Médical & Santé','Tensiomètre électronique de bras','Electronic upper-arm blood pressure monitor',75,100,.5,.002,'🩺','Shenzhen MediSense',7],['Cadeaux & Artisanat','Statuettes artisanales en bois','Handcrafted wooden figurines',25,100,.3,.002,'🎁','Yiwu Giftland Craft',9],['Animalerie','Griffoir pour chat en sisal','Sisal cat scratching post',32,100,1.2,.02,'🐱','Ningbo Petcare',4],['Fournitures de bureau','Cahiers A5, lot de 100','A5 notebooks, pack of 100',95,50,6,.03,'📓','Yiwu Stationery Hub',8],['Équipements & machines commerciaux','Machine à glaçons commerciale','Commercial ice maker',3800,1,90,.5,'🧊','Foshan Coldtech',10],['Machines de Bâtiment & Construction','Bétonnière 350 L','350 L concrete mixer',2600,1,160,.8,'🏗️','Zhengzhou BuildMach',12],['Construction & Immobilier','Carrelage céramique 60×60, carton','Ceramic tiles 60×60, carton',85,100,24,.025,'🧱','Foshan Tileworks',11],['Meubles','Canapé 3 places en tissu','3-seater fabric sofa',1650,5,45,.9,'🛋️','Foshan Comfort Furniture',11],['Lumière & Éclairage','Lampadaire solaire de rue 60 W','60 W solar street light',320,20,9,.06,'💡','Zhongshan Lumina',6],['Électroménager','Ventilateur sur pied 16 pouces','16-inch standing fan',68,50,4,.05,'🌀','Foshan Aircool',9],['Fournitures & Outils auto','Compresseur de pneus portable 12 V','Portable 12 V tire inflator',58,100,1,.003,'🔧','Ningbo AutoKit',7],['Pièces & Accessoires pour véhicules','Plaquettes de frein, jeu','Brake pads, set',42,100,1.5,.002,'🛞','Wenzhou Brakeline',8],['Bricolage & Quincaillerie','Perceuse sans fil 20 V, coffret','20 V cordless drill kit',165,30,2.5,.012,'🪛','Yongkang ToolWorks',10],['Équipements & Fournitures Électriques','Disjoncteurs 2P 32 A, lot de 50','2P 32 A circuit breakers, pack of 50',260,10,5,.01,'⚡','Wenzhou Electrix',9],['Sûreté & sécurité','Caméra de surveillance IP extérieure','Outdoor IP security camera',120,50,.6,.003,'📹','Shenzhen SafeView',8],['Manutention','Transpalette manuel 2,5 t','2.5 t manual pallet truck',780,3,70,.25,'🏭','Hangzhou LiftPro',10],['Instrument & Équipement de test','Multimètre numérique','Digital multimeter',55,50,.3,.001,'📟','Shenzhen TestLab',7],['Transmission d’énergie','Câble électrique en cuivre, 100 m','Copper electric cable, 100 m',420,20,12,.03,'🔌','Zhengzhou PowerLine',11],['Composants électroniques','Condensateurs, lot de 1000','Capacitors, pack of 1000',45,50,.4,.0005,'🔋','Shenzhen Microparts',6],['Véhicules & Transport','Tricycle motorisé de transport','Motorized cargo tricycle',9800,1,260,2.2,'🛺','Chongqing MotoWorks',9],['Agriculture, Aliments & Boissons','Thé vert en feuilles, carton de 20 kg','Green tea leaves, 20 kg carton',950,10,20,.06,'🍵','Hangzhou Teahouse',12],['Matières premières','Résine PVC, sac de 25 kg','PVC resin, 25 kg bag',150,40,25,.04,'🧪','Tianjin Polymers',10],['Services de fabrication','Moulage par injection plastique sur mesure','Custom plastic injection molding',2500,1,0,0,'🛠️','Dongguan MoldPro',9],['Services','Inspection d’usine avant expédition','Pre-shipment factory inspection',900,1,0,0,'📋','Guangzhou QC Partners',5]];
+const PAL=['#C9D7F2','#F7DDA3','#CFE8DF','#E3D4F0','#F5CFC9','#FBE7A8','#CFD6E4','#E5E7EB'];
+NP.forEach((x,i)=>{PRODS.push({id:20+i,c:x[0],n:x[1],p:x[3],moq:x[4],w:x[5],v:x[6],e:x[7],col:PAL[i%8],s:x[8],y:x[9],svc:x[0].startsWith('Services')});DX.set(x[1],x[2]);});
+DX.set('Autorisation à vérifier','Authorization to be checked');DX.set('Service : prix à partir de, devis sur demande','Service: starting price, quote on request');
+DS.push(['Catégorie réglementée :','Regulated category:'],['autorisation à vérifier','authorization to be checked'],['Autorisation à vérifier : ','Authorization to be checked: '],['Vérifiez les règles d’importation de votre pays avant de commander ; notre équipe peut vous aider.','Check your country’s import rules before ordering; our team can help.'],['autorisation sanitaire et enregistrement du dispositif','health authorization and device registration'],['autorisation sanitaire du pays de destination','health authorization of the destination country'],['licence ou homologation selon le matériel','license or approval depending on the equipment'],['homologation et règles d’importation de véhicules','approval and vehicle import rules'],['conformité et homologation selon la pièce','compliance and approval depending on the part'],['contrôle sanitaire et phytosanitaire','sanitary and phytosanitary inspection'],['normes et homologation électrique','electrical standards and approval']);DS.sort((a,b)=>b[0].length-a[0].length);
+`L’essentiel pour un premier voyage d’affaires. Vérifiez les règles officielles avant le départ : elles évoluent.|The essentials for a first business trip. Check the official rules before departure: they change.
+Chercher : WeChat, taxi, Yiwu, interdits…|Search: WeChat, taxi, Yiwu, prohibited items…
+: vêtements, chaussures, sacs, cosmétiques, foire de Canton.|: clothing, shoes, bags, cosmetics, Canton Fair.
+: très grand marché de petits articles de consommation, idéal pour les petites quantités.|: huge market for small consumer goods, ideal for small quantities.
+: électronique et téléphonie (quartier Huaqiangbei).|: electronics and phones (Huaqiangbei district).
+: meubles, céramique, textile.|: furniture, ceramics, textiles.
+: chaussures, électronique, usines.|: shoes, electronics, factories.
+: grand port d’expédition.|: major shipping port.
+: machines, finance, rendez-vous d’affaires.|: machinery, finance, business meetings.
+Le métro est rapide et peu cher dans les grandes villes. Pour aller d’une ville à l’autre, le train à grande vitesse est le plus pratique : on réserve avec le passeport, en gare ou sur l’application officielle 12306. Pour les taxis, DiDi est l’application la plus utilisée et fonctionne en anglais. Gardez l’adresse en chinois sur votre téléphone pour la montrer au chauffeur.|The metro is fast and cheap in big cities. To travel between cities, the high-speed train is the most practical: book with your passport, at the station or on the official 12306 app. For taxis, DiDi is the most used app and works in English. Keep the address in Chinese on your phone to show the driver.
+Presque tout se paie avec WeChat Pay ou Alipay, même dans les marchés. Les visiteurs étrangers peuvent y associer une carte bancaire internationale : faites-le avant le départ, car la vérification peut prendre du temps. Gardez aussi un peu d’espèces (yuans) et votre passeport.|Almost everything is paid with WeChat Pay or Alipay, even in markets. Foreign visitors can link an international bank card: do it before departure, as verification can take time. Also keep some cash (yuan) and your passport.
+Plusieurs services habituels (certains réseaux sociaux, moteurs de recherche, messageries) sont limités en Chine. Préparez-vous avant le départ : installez WeChat, qui sert aussi de messagerie avec les fournisseurs, et choisissez une eSIM ou une carte SIM d’itinérance auprès de votre opérateur. Les règles sur les outils de contournement sont strictes : renseignez-vous sur la réglementation en vigueur avant d’en utiliser.|Several usual services (some social networks, search engines, messaging apps) are restricted in China. Prepare before departure: install WeChat, which is also how you chat with suppliers, and choose an eSIM or roaming SIM card from your carrier. Rules on circumvention tools are strict: check the regulations in force before using any.
+Beaucoup de menus ont des photos : montrez du doigt. Les applications de traduction par caméra aident pour lire les menus. Précisez « sans piment » si besoin (不要辣). Pour les repas d’affaires, le fournisseur invite souvent : à vous de rendre l’invitation au repas suivant.|Many menus have photos: just point. Camera translation apps help read menus. Say “no chili” if needed (不要辣). For business meals, the supplier often invites: return the invitation at the next meal.
+Soyez ponctuel et préparez des cartes de visite : on les tend avec les deux mains. Demandez le prix pour plusieurs quantités, comparez au moins deux usines et obtenez tout par écrit sur WeChat. Négociez avec calme : la patience et le respect paient plus que la pression. Un prix très inférieur au marché doit vous alerter.|Be punctual and bring business cards: hand them over with both hands. Ask for prices at several quantities, compare at least two factories and get everything in writing on WeChat. Negotiate calmly: patience and respect pay more than pressure. A price far below the market should alert you.
+Gardez toujours votre passeport sur vous. Votre hôtel enregistre votre séjour auprès de la police dans les 24 heures ; si vous logez chez un particulier, il faut le faire vous-même. Les drogues sont sévèrement punies. Certains médicaments exigent une ordonnance : emportez-la. Ne photographiez pas les sites militaires ou officiels. Avant d’acheter pour revendre, vérifiez aussi ce que votre pays interdit à l’importation.|Always carry your passport. Your hotel registers your stay with the police within 24 hours; if you stay with a private host, you must do it yourself. Drugs are severely punished. Some medicines require a prescription: bring it. Do not photograph military or official sites. Before buying to resell, also check what your country prohibits importing.
+Police :|Police:
+. Pompiers :|. Fire:
+. Ambulance :|. Ambulance:
+. Gardez aussi les coordonnées de votre accompagnateur Marché Mondial, de votre hôtel (adresse en chinois) et de l’ambassade de votre pays.|. Also keep the contact details of your Marché Mondial escort, your hotel (address in Chinese) and your country’s embassy.
+Démonstration des espaces fournisseur et administrateur. Chaque changement s’applique tout de suite au catalogue et aux devis.|Demo of the supplier and administrator areas. Every change applies immediately to the catalog and quotes.
+commandes|orders
+produits en ligne|products online
+produits à vérifier|products to review
+demandes de devis|quote requests
+Taux : FCFA pour 1 ¥|Rate: FCFA per 1 ¥
+Fret maritime (¥ par m³)|Sea freight (¥ per m³)
+Fret aérien (¥ par kg)|Air freight (¥ per kg)
+Back-office : tarifs voyage (¥)|Back-office: travel rates (¥)
+Hôtel par nuit|Hotel per night
+Appartement par nuit|Apartment per night
+Lettre d’invitation|Invitation letter
+Transfert aéroport|Airport transfer
+Accompagnateur par jour|Escort per day
+Écouteurs par jour|Earbuds per day
+Back-office : demandes médicales (accès restreint)|Back-office: medical requests (restricted access)
+Aucune demande. Les données de santé ne doivent être vues que par un gestionnaire habilité.|No request. Health data must only be seen by an authorized manager.
+Dossier médical : accès restreint|Medical file: restricted access
+Aucune demande. Envoyez-en une depuis « Voyage en Chine ».|No request. Send one from “Trip to China”.
+Aucune demande. Envoyez-en une depuis « Demande de devis ».|No request. Send one from “Request a quote”.
+Produit|Product
+Quantité minimum|Minimum quantity
+Entreprise|Company
+Aucun produit en attente. Un fournisseur n’est publié qu’après vérification.|No product pending. A supplier is listed only after verification.
+Passez d’abord une commande depuis le panier : un rapport se rattache à une commande.|Place an order from the cart first: a report is attached to an order.
+Commande|Order
+Type de rapport|Report type
+Résultat|Result
+Photos ou vidéos|Photos or videos
+Observations|Notes
+Ex. : 100 pièces vérifiées, emballage conforme|E.g.: 100 pieces checked, packaging compliant
+Aucune commande. Passez-en une depuis le panier.|No order. Place one from the cart.
+Chargement|Loading
+Conforme|Compliant
+Anomalie signalée|Issue reported
+Aucun fichier joint|No file attached
+Mettez à jour l’expédition, le dédouanement et la remise au client. Une commande arrive ici une fois son colisage terminé.|Update shipping, customs clearance and handover to the customer. An order arrives here once its packing is complete.
+Transporteur|Carrier
+Numéro de suivi|Tracking number
+Nom de la personne qui reçoit la marchandise|Name of the person receiving the goods
+Ex. : compagnie maritime|E.g.: shipping line
+Conteneur ou lettre de transport|Container or bill of lading
+Commande terminée.|Order complete.
+Aucune commande à traiter. Une commande arrive ici dès que son colisage est terminé : avancez-la jusqu’à « Colisage terminé » depuis l’Espace pro.|No order to process. An order arrives here as soon as its packing is complete: move it to “Packing complete” from the Pro area.
+Documents de dédouanement|Customs documents
+(tous requis avant la livraison)|(all required before delivery)
+Facture commerciale|Commercial invoice
+Liste de colisage|Packing list
+Connaissement ou lettre de transport aérien|Bill of lading or air waybill
+Déclaration en douane|Customs declaration
+Quittance de paiement des droits et taxes|Receipt for duties and taxes paid
+Cochez tous les documents de dédouanement avant de passer à la livraison.|Tick all customs documents before moving to delivery.
+Indiquez le produit recherché pour envoyer la demande.|Enter the product you are looking for to send the request.
+Vous recevrez 2 à 3 offres comparées sous 48 h par WhatsApp et e-mail.|You will receive 2 to 3 compared offers within 48 hours by WhatsApp and email.
+~Destination : |Destination: 
+~Passer à : |Move to: 
+~chiffre d’affaires|revenue
+~accompagnant(s)|companion(s)
+~à proposer|to be proposed
+~ · arrivée | · arrival 
+~à définir|to be defined
+~Demande RFQ-|Request RFQ-
+~Demande VY-|Request VY-
+~ envoyée pour « | sent for “
+~ envoyée pour | sent for 
+~ », | ”, 
+~. L’équipe confirme chaque service sous 24 h par WhatsApp et e-mail.|. The team confirms each service within 24 hours by WhatsApp and email.`.split('\n').forEach(l=>{const[a,b]=l.split('|');if(a[0]==='~')DS.push([a.slice(1),b]);else DX.set(a,b);});DS.sort((a,b)=>b[0].length-a[0].length);
+const FE={1:'Tissu de cérémonie très présent sur les marchés d’Afrique de l’Ouest. Se commande par petits lots.',3:'Produit à rotation rapide, mais à vérifier : homologation et garantie dépendent de chaque pays.',7:'Solution d’énergie pour boutiques, ateliers et foyers sans réseau stable. Vérifiez les normes électriques de votre pays.',8:'Équipement pour transformer des céréales sur place. Minimum de commande : 1 unité.'};
+function drawFeat(){$('#feat').innerHTML=Object.keys(FE).map(id=>{const p=PRODS.find(x=>x.id==id);if(!p)return '';const d=calc({price:p.p,qty:p.moq,w:p.w*p.moq,vol:p.v*p.moq,country:state.country,mode:'sea',inco:'DDP'}).total/p.moq*RATE;
+return '<div class="card p"><div class="pic" style="background:'+p.col+';position:relative" aria-hidden="true">'+p.e+'<span style="position:absolute;bottom:.5rem;left:.5rem;background:rgba(0,0,0,.65);color:#fff;border-radius:99px;padding:.1rem .6rem;font-size:.75rem">▶ Vidéo à venir</span></div><div class="bd"><h3>'+p.n+'</h3><p class="mute" style="margin:0">'+FE[id]+'</p><div class="dd">Prix usine '+F(p.p)+' ¥ · Livré à '+state.country+' ≈ <b>'+F(d)+' FCFA</b> / unité (indicatif)</div><label>Votre prix de revente (FCFA par unité)<input type="number" min="0" data-rs="'+id+'" data-d="'+Math.round(d)+'" placeholder="Saisissez votre prix"></label><div class="mute" id="mg-'+id+'" style="min-height:2.6em"></div><div class="row"><button class="btn" data-add="'+id+'">Ajouter</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(p.n+' dès '+F(p.p)+' ¥ sur Marché Mondial : '+location.href)+'" style="text-decoration:none">Partager sur WhatsApp</a></div></div></div>';}).join('');}
+$('#feat').onclick=$('#prods').onclick;
+$('#feat').oninput=e=>{const id=e.target.dataset.rs;if(id===undefined)return;const r=+e.target.value,d=+e.target.dataset.d;$('#mg-'+id).textContent=r>0?'Marge brute estimée : '+F(r-d)+' FCFA par unité ('+Math.round((r-d)/d*100)+' % du coût livré), avant frais locaux, pertes et taxes de vente.':'';};
+const AR=[['Tester avant d’investir','Commencez par une petite commande d’un seul produit. Vous vérifiez la qualité, les délais et la demande chez vous, puis vous recommandez en plus grande quantité. Évitez d’engager tout votre budget sur le premier essai.'],['Le prix le plus bas n’est pas toujours le meilleur coût','Un fournisseur très bon marché peut livrer une qualité irrégulière, des retards ou des produits non conformes. Comparez toujours au moins deux fournisseurs et calculez le coût total, pas seulement le prix à l’usine.'],['Calculer son vrai coût d’importation','Prix à l’usine + transport en Chine + fret + assurance + droits et taxes + transit et dédouanement + livraison finale. Le simulateur de Marché Mondial additionne ces postes, du départ usine jusqu’à chez vous.'],['Ce qu’il faut vérifier chez un fournisseur','Demandez ses documents d’entreprise, des échantillons, des références et des photos ou vidéos de la production. Un contrôle qualité avant expédition permet de voir la marchandise avant qu’elle ne parte.'],['Éviter les arnaques','Ne payez jamais sur un compte personnel inconnu. Gardez tous les accords par écrit, utilisez un paiement protégé et faites contrôler la marchandise avant l’expédition.'],['Vérifier les règles d’importation de votre pays','Certains produits (santé, alimentation, véhicules, équipements électriques) demandent une autorisation ou une homologation. Renseignez-vous auprès des douanes de votre pays avant de commander.']];
+$('#ln').innerHTML=AR.map((a,i)=>'<details class="card"'+(i===0?' open':'')+'><summary style="cursor:pointer;font-weight:700">'+a[0]+'</summary><p>'+a[1]+'</p><div class="row"><button class="btn alt" data-go="sim">Calculer mon coût livré</button><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(a[0]+' — Marché Mondial : '+location.href)+'" style="text-decoration:none">Partager sur WhatsApp</a></div></details>').join('');
+$('#ln').onclick=e=>{if(e.target.dataset.go)show(e.target.dataset.go);};
+[['À la une','Featured'],['Conseils d’import','Import tips'],['Présentations de produits phares : prix usine, prix livré chez vous et marge estimée.','Featured product presentations: factory price, delivered price and estimated margin.'],['Des conseils simples pour importer de Chine sans se tromper.','Simple tips for importing from China without mistakes.'],['Partager sur WhatsApp','Share on WhatsApp'],['▶ Vidéo à venir','▶ Video coming soon'],['Votre prix de revente (FCFA par unité)','Your resale price (FCFA per unit)']].forEach(([a,b])=>DX.set(a,b));
+DS.push(['Prix usine ','Factory price '],['Marge brute estimée : ','Estimated gross margin: '],[' FCFA par unité (',' FCFA per unit ('],[' % du coût livré), avant frais locaux, pertes et taxes de vente.',' % of delivered cost), before local costs, losses and sales taxes.']);DS.sort((a,b)=>b[0].length-a[0].length);
+const PH=[['Combien ça coûte ?','多少钱？','duō shǎo qián?'],['Quelle est la quantité minimum ?','最低起订量是多少？','zuì dī qǐ dìng liàng shì duō shao?'],['Pouvez-vous faire un meilleur prix ?','能便宜一点吗？','néng pián yi yì diǎn ma?'],['Pouvez-vous m’envoyer une photo ou une vidéo ?','可以发照片或视频给我吗？','kě yǐ fā zhào piàn huò shì pín gěi wǒ ma?'],['Avez-vous un échantillon ?','有样品吗？','yǒu yàng pǐn ma?'],['Quel est le délai de production ?','生产需要多长时间？','shēng chǎn xū yào duō cháng shí jiān?'],['Pouvons-nous nous retrouver sur WeChat ?','我们可以加微信吗？','wǒ men kě yǐ jiā wēi xìn ma?'],['Je voudrais payer avec WeChat Pay.','我想用微信支付。','wǒ xiǎng yòng wēi xìn zhī fù.'],['Merci, je vais réfléchir.','谢谢，我考虑一下。','xiè xie, wǒ kǎo lǜ yí xià.'],['Où sont les toilettes ?','厕所在哪里？','cè suǒ zài nǎ lǐ?'],['Je ne mange pas de piment.','我不吃辣。','wǒ bù chī là.']];
+const DS2=[['Aéroport de Guangzhou Baiyun','广州白云国际机场'],['Complexe de la Foire de Canton','广交会展馆'],['Marché international de Yiwu','义乌国际商贸城'],['Quartier électronique Huaqiangbei, Shenzhen','华强北'],['Aéroport de Shenzhen Bao’an','深圳宝安国际机场'],['Aéroport de Shanghai Pudong','上海浦东国际机场'],['Aéroport de Pékin Capitale','北京首都国际机场']];
+function cgBig(zh,fr,py){$('#cg-big').innerHTML='<div><div style="font-size:clamp(2rem,9vw,3.6rem);line-height:1.3;font-weight:700;font-family:\'PingFang SC\',\'Microsoft YaHei\',\'Noto Sans SC\',sans-serif" lang="zh" data-notr>'+zh+'</div>'+(py?'<div class="mute" data-notr>'+py+'</div>':'')+'<div style="margin-top:.4rem">'+fr+'</div></div>';scrollTo({top:0,behavior:'smooth'});}
+$('#cg-ph').innerHTML=PH.map((p,i)=>'<button class="btn alt" style="text-align:left;border-radius:10px" data-p="'+i+'">'+p[0]+'<br><small data-notr lang="zh">'+p[1]+'</small></button>').join('');
+$('#cg-ph').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PH[+b.dataset.p];cgBig(p[1],p[0],p[2]);};
+$('#cg-d').innerHTML=DS2.map((d,i)=>'<option value="'+i+'">'+d[0]+'</option>').join('');
+$('#cg-s').onclick=()=>{const a=$('#cg-a').value.trim();if(a)cgBig(esc(a),'Adresse à montrer au chauffeur','');else{const d=DS2[+$('#cg-d').value];cgBig(d[1],d[0],'');}};
+function cv(from){const y=$('#cv-y'),f=$('#cv-f');if(from==='y')f.value=y.value?Math.round(y.value*RATE):'';else y.value=f.value?+(f.value/RATE).toFixed(2):'';$('#cv-n').textContent='Taux utilisé : 1 ¥ = '+String(RATE).replace('.',',')+' FCFA (indicatif).';}
+$('#cv-y').oninput=()=>cv('y');$('#cv-f').oninput=()=>cv('f');
+[['Compagnon Chine','China companion'],['Phrases pour le marché','Market phrases'],['Convertisseur','Converter'],['Montrer au chauffeur','Show the driver'],['Afficher en grand','Show full screen'],['Destination','Destination']].forEach(([a,b])=>DX.set(a,b));
+function noteInl(){$('#s-in').textContent=INL[$('#s-c').value]?'Pays sans accès à la mer : la marchandise passe en général par un port voisin (souvent Douala, au Cameroun), puis par la route. Ce coût d’acheminement est ajouté au devis (exemple à remplacer).':'';}
+$('#s-c').addEventListener('change',noteInl);$('#dest').addEventListener('change',noteInl);noteInl();
+DX.set('Acheminement par route depuis le port de transit','Road transport from the transit port');DX.set('📍 Livraison prioritaire : Tchad et Afrique centrale','📍 Priority delivery: Chad and Central Africa');DX.set('Pays sans accès à la mer : la marchandise passe en général par un port voisin (souvent Douala, au Cameroun), puis par la route. Ce coût d’acheminement est ajouté au devis (exemple à remplacer).','Landlocked country: goods usually go through a neighboring port (often Douala, Cameroon), then by road. This transport cost is added to the quote (example, to be replaced).');
+(function(){const WA='23560059583',L='+235 60 05 95 83',u='https://wa.me/'+WA+'?text='+encodeURIComponent('Bonjour Marché Mondial, je souhaite des informations.');
+const st=document.createElement('style');st.textContent='.wa-f{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;background:#25D366;color:#06240F;font:700 .95rem "DM Sans",sans-serif;text-decoration:none;padding:.7rem 1rem;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25)}.wa-f:focus-visible{outline:3px solid var(--gold);outline-offset:2px}footer.ft{background:var(--navy);color:#C9D1E6;padding:1.25rem 0 calc(4rem + env(safe-area-inset-bottom,0px));font-size:.9rem}footer.ft a{color:#fff}';document.head.append(st);
+$('#rate').parentElement.insertAdjacentHTML('beforeend','<a href="'+u+'" target="_blank" rel="noopener" style="color:#fff">WhatsApp : '+L+'</a>');
+document.querySelector('main').insertAdjacentHTML('afterend','<footer class="ft"><div class="w">Marché Mondial · Contact WhatsApp : <a href="'+u+'" target="_blank" rel="noopener">'+L+'</a></div></footer>');
+document.body.insertAdjacentHTML('beforeend','<a class="wa-f" href="'+u+'" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">💬 Écrire sur WhatsApp</a>');
+DX.set('Écrire sur WhatsApp','Chat on WhatsApp');DX.set('💬 Écrire sur WhatsApp','💬 Chat on WhatsApp');DS.push(['WhatsApp : ','WhatsApp: '],['Contact WhatsApp : ','WhatsApp contact: ']);DS.sort((a,b)=>b[0].length-a[0].length);})();
+drawProds();drawMed();show('home');
+</script>
+</body>
+</html>
